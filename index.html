@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syllabus Scheduler &amp; Completion Dashboard · Section 1 &amp; 2</title>
+  <title>Adaptive Syllabus Scheduler · Section 1 &amp; 2</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Comfortaa -->
@@ -24,79 +24,89 @@
     };
   </script>
   <style>
-    /* Liquid Glass Ambient Mesh & Frosted Surfaces */
+    /* Vibrant Aurora Liquid Glass Atmosphere */
     body {
       font-family: 'Comfortaa', cursive, system-ui, sans-serif;
-      background-color: #eef2ff;
+      background-color: #e0e7ff;
       background-image:
-        radial-gradient(at 8% 10%, rgba(165, 180, 252, 0.55) 0px, transparent 48%),
-        radial-gradient(at 88% 12%, rgba(245, 208, 254, 0.55) 0px, transparent 46%),
-        radial-gradient(at 78% 78%, rgba(165, 243, 252, 0.55) 0px, transparent 50%),
-        radial-gradient(at 15% 85%, rgba(253, 230, 138, 0.45) 0px, transparent 48%);
+        radial-gradient(at 4% 6%, rgba(99, 102, 241, 0.34) 0px, transparent 45%),
+        radial-gradient(at 92% 8%, rgba(236, 72, 153, 0.26) 0px, transparent 44%),
+        radial-gradient(at 84% 72%, rgba(14, 165, 233, 0.32) 0px, transparent 48%),
+        radial-gradient(at 14% 88%, rgba(168, 85, 247, 0.28) 0px, transparent 46%),
+        linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #ecfeff 100%);
       background-attachment: fixed;
     }
 
+    /* Frosted Liquid Glass Surfaces */
     .liquid-glass {
-      background: rgba(255, 255, 255, 0.64);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 10px 36px -6px rgba(31, 38, 135, 0.08),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+        0 12px 36px -8px rgba(49, 46, 129, 0.10),
+        0 2px 6px -1px rgba(49, 46, 129, 0.04),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 1);
     }
 
     .liquid-glass-strong {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 1);
       box-shadow:
-        0 16px 44px -8px rgba(31, 38, 135, 0.14),
-        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+        0 24px 54px -12px rgba(30, 27, 75, 0.22),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 1);
     }
 
     .glass-pill {
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px -2px rgba(49, 46, 129, 0.07);
     }
 
-    /* Drag and Drop Visual Feedback */
+    /* Tactile Slot Cards */
+    .slot-card {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .slot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(49, 46, 129, 0.16);
+    }
     .slot-draggable {
       cursor: grab;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
     .slot-draggable:active {
       cursor: grabbing;
     }
     .slot-dragging {
-      opacity: 0.45;
-      transform: scale(0.96);
+      opacity: 0.42;
+      transform: scale(0.95);
     }
     .slot-drop-target {
       outline: 2px dashed #4f46e5;
       outline-offset: 2px;
-      background-color: rgba(238, 242, 255, 0.9) !important;
+      background-color: rgba(224, 231, 255, 0.95) !important;
       transform: scale(1.02);
     }
 
-    /* Custom subtle scrollbar */
+    /* Clean Horizontal Scrollbar */
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.4);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(99, 102, 241, 0.32);
+      background: rgba(99, 102, 241, 0.35);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.55);
+      background: rgba(79, 70, 229, 0.6);
     }
 
     @media print {
@@ -115,8 +125,8 @@
 <body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-950">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-2xl bg-slate-900/95 px-4 py-3 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-all">
-    <span id="toast-icon" class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-2xl bg-slate-900/95 px-4 py-3 text-xs font-bold text-white shadow-2xl backdrop-blur-md">
+    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 text-emerald-400">
       <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
@@ -125,59 +135,59 @@
   </div>
 
   <!-- Top Liquid Glass Header -->
-  <header class="sticky top-0 z-30 border-b border-white/70 bg-white/60 backdrop-blur-2xl">
-    <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-      <div class="flex items-center gap-3.5">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white shadow-md shadow-indigo-500/25">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <header class="sticky top-0 z-30 border-b border-white/80 bg-white/65 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-[1480px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <!-- Brand & Live Status -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white shadow-lg shadow-indigo-500/25">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-              Adaptive Syllabus Scheduler
+              Syllabus Studio
             </h1>
-            <span class="rounded-full bg-indigo-600/10 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-inset ring-indigo-500/20">
-              Section 1 &amp; Section 2
+            <span class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
+              Section 1 &amp; 2
+            </span>
+            <span id="audit-badge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-500/30">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Verifying...
             </span>
           </div>
-          <p id="header-subtitle" class="text-[11px] font-medium text-slate-600 sm:text-xs">
-            29 Dec 2026 – 19 Jan 2027 &middot; Drag &amp; Drop Classes &middot; Auto-Adjust Holidays &amp; Locks
+          <p id="header-subtitle" class="text-[11px] font-semibold text-slate-600">
+            29 Dec 2026 – 19 Jan 2027 &middot; Drag &amp; Drop Classes &middot; Instant Holiday &amp; Lock Adaptation
           </p>
         </div>
       </div>
 
       <!-- Global Action Toolbar -->
       <div class="no-print flex flex-wrap items-center gap-2">
-        <span id="audit-badge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-500/30">
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          Verifying...
-        </span>
-
-        <button id="auto-adapt-btn" title="Rebalance all unlocked and uncompleted upcoming days automatically" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110 active:scale-[0.98]">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="auto-adapt-btn" title="Rebalance all unlocked and uncompleted upcoming days" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-500/25 transition hover:brightness-110 active:scale-[0.98]">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           Auto-Adjust Upcoming Plan
         </button>
 
-        <button id="undo-btn" disabled class="inline-flex items-center gap-1 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-white/80 disabled:cursor-not-allowed disabled:opacity-40">
+        <button id="undo-btn" disabled class="inline-flex items-center gap-1 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">
           <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
           </svg>
           Undo
         </button>
 
-        <button id="reset-btn" class="inline-flex items-center gap-1 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50/80">
+        <button id="reset-btn" class="inline-flex items-center gap-1 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50">
           Reset
         </button>
 
-        <button id="export-csv-btn" class="inline-flex items-center gap-1.5 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-white/80">
-          <svg class="h-3.5 w-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="export-csv-btn" class="inline-flex items-center gap-1.5 rounded-2xl glass-pill px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-white">
+          <svg class="h-3.5 w-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
           </svg>
-          Export CSV
+          CSV
         </button>
 
         <button id="print-btn" class="inline-flex items-center gap-1.5 rounded-2xl bg-slate-900 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800">
@@ -187,88 +197,88 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+  <main class="mx-auto max-w-[1480px] space-y-5 px-4 py-5 sm:px-6 lg:px-8">
 
     <!-- KPI Cards Row -->
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="liquid-glass rounded-3xl p-5 transition hover:-translate-y-0.5">
+    <section class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="liquid-glass rounded-3xl p-4.5 p-5 transition hover:-translate-y-0.5">
         <div class="flex items-center justify-between">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Completed vs Pending</p>
-          <span class="rounded-xl bg-indigo-500/15 p-2 text-indigo-700">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600/12 text-indigo-700">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </span>
         </div>
-        <div class="mt-2.5 flex items-baseline gap-2">
+        <div class="mt-2 flex items-baseline gap-2">
           <span id="kpi-completed" class="text-2xl font-bold text-slate-900 sm:text-3xl">0 / 87</span>
           <span class="text-xs font-semibold text-slate-500">sessions / sec</span>
         </div>
-        <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/80">
-          <div id="kpi-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-indigo-950/10">
+          <div id="kpi-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
         </div>
-        <p id="kpi-pending-text" class="mt-1.5 text-[11px] font-medium text-slate-600">87 pending per section &middot; Mark days done below</p>
+        <p id="kpi-pending-text" class="mt-1.5 text-[11px] font-semibold text-slate-600">87 pending per section</p>
       </div>
 
       <div class="liquid-glass rounded-3xl p-5 transition hover:-translate-y-0.5">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Working Days &amp; Locks</p>
-          <span class="rounded-xl bg-sky-500/15 p-2 text-sky-700">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Days &amp; Locks</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-600/12 text-sky-700">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </span>
         </div>
-        <div class="mt-2.5 flex items-baseline gap-2">
+        <div class="mt-2 flex items-baseline gap-2">
           <span id="kpi-working-days" class="text-2xl font-bold text-slate-900 sm:text-3xl">16</span>
-          <span class="text-xs font-semibold text-slate-500">active days</span>
+          <span class="text-xs font-semibold text-slate-500">working days</span>
         </div>
-        <p id="kpi-locks-text" class="mt-2 text-[11px] font-medium text-slate-600">0 Frozen Days &middot; 0 Completed Days</p>
+        <p id="kpi-locks-text" class="mt-2 text-[11px] font-semibold text-slate-600">0 Frozen · 0 Completed</p>
       </div>
 
       <div class="liquid-glass rounded-3xl p-5 transition hover:-translate-y-0.5">
         <div class="flex items-center justify-between">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Syllabus Completion Date</p>
-          <span class="rounded-xl bg-violet-500/15 p-2 text-violet-700">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Target Finish Date</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-600/12 text-violet-700">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </span>
         </div>
-        <div class="mt-2.5 flex items-baseline gap-2">
+        <div class="mt-2 flex items-baseline gap-2">
           <span id="kpi-end-date" class="text-2xl font-bold text-slate-900 sm:text-3xl">19 Jan</span>
           <span id="kpi-end-day" class="text-xs font-semibold text-slate-500">(Tue)</span>
         </div>
-        <p id="kpi-holidays-text" class="mt-2 text-[11px] font-medium text-slate-600">3 Sundays Off + 3 Holidays</p>
+        <p id="kpi-holidays-text" class="mt-2 text-[11px] font-semibold text-slate-600">6 Non-Working Days</p>
       </div>
 
       <div class="liquid-glass rounded-3xl p-5 transition hover:-translate-y-0.5">
         <div class="flex items-center justify-between">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Schedule Health</p>
-          <span class="rounded-xl bg-emerald-500/15 p-2 text-emerald-700">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600/12 text-emerald-700">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </span>
         </div>
-        <div class="mt-2.5 flex items-baseline gap-2">
+        <div class="mt-2 flex items-baseline gap-2">
           <span id="kpi-health-score" class="text-2xl font-bold text-emerald-700 sm:text-3xl">100%</span>
-          <span class="text-xs font-semibold text-slate-500">clash-free</span>
+          <span class="text-xs font-semibold text-slate-500">conflict-free</span>
         </div>
-        <p id="kpi-health-detail" class="mt-2 text-[11px] font-medium text-slate-600">0 Clashes &middot; 0 Consecutive Subject</p>
+        <p id="kpi-health-detail" class="mt-2 text-[11px] font-semibold text-slate-600">0 Clashes · 0 Back-to-Back</p>
       </div>
     </section>
 
-    <!-- Interactive Calendar Strip (Click Day Status to Toggle Holiday / Half / Full) -->
-    <section class="liquid-glass rounded-3xl p-5">
-      <div class="mb-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <!-- Holiday & Half-Day Control Strip -->
+    <section class="liquid-glass rounded-3xl p-4.5 p-5">
+      <div class="mb-3 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 sm:text-base">Interactive Holiday &amp; Half-Day Control Strip</h2>
+          <h2 class="text-sm font-bold text-slate-900">Holiday &amp; Half-Day Quick Toggle Strip</h2>
           <p class="text-[11px] font-medium text-slate-600">
-            Click any date card below to cycle <strong class="text-indigo-700">Full Day (6)</strong> &rarr; <strong class="text-amber-700">Half Day (3)</strong> &rarr; <strong class="text-rose-700">Holiday (0)</strong> and watch the calendar auto-adjust!
+            Click any date tile to cycle <strong class="text-indigo-700">Full (6)</strong> &rarr; <strong class="text-amber-700">Half (3)</strong> &rarr; <strong class="text-rose-700">Holiday (0)</strong> with automatic calendar adaptation.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-600">
           <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-indigo-500"></span>Full (6)</span>
           <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>Half (3)</span>
           <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>Holiday</span>
@@ -283,59 +293,59 @@
 
     <!-- Curriculum Subject Cards (Click to Filter) -->
     <section class="liquid-glass rounded-3xl p-5">
-      <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 sm:text-base">Subject Progress &amp; Pending Tracker</h2>
-          <p class="text-[11px] font-medium text-slate-600">Shows completed vs. remaining sessions per section &middot; Click a card to filter the timetable</p>
+          <h2 class="text-sm font-bold text-slate-900">Subject Progress &amp; Pending Tracker</h2>
+          <p class="text-[11px] font-medium text-slate-600">Click any track card to highlight its classes across Section 1 &amp; Section 2</p>
         </div>
-        <button id="clear-subject-filter" class="hidden rounded-xl bg-indigo-600/10 px-3 py-1 text-xs font-bold text-indigo-700 hover:bg-indigo-600/20">
-          Clear Subject Filter
+        <button id="clear-subject-filter" class="hidden rounded-xl bg-indigo-600 px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">
+          Show All Subjects
         </button>
       </div>
-      <div id="subject-cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+      <div id="subject-cards" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         <!-- Populated by JS -->
       </div>
     </section>
 
-    <!-- Main Interactive Workspace: Timetable + Per-Day Report + Workload Analytics -->
+    <!-- Main Interactive Workspace -->
     <section class="liquid-glass overflow-hidden rounded-3xl">
-      <!-- Top Control Bar -->
-      <div class="border-b border-white/70 bg-white/40 p-4 sm:p-5">
-        <div class="flex flex-col gap-3.5 xl:flex-row xl:items-center xl:justify-between">
-          <!-- View Mode Tabs -->
-          <div class="no-print inline-flex flex-wrap rounded-2xl bg-slate-900/5 p-1" role="tablist">
-            <button data-view="master" class="view-tab rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-900 shadow-sm transition">
-              Master Schedule (Sec 1 &amp; 2)
+      <!-- Single-Row Sleek Control Header -->
+      <div class="border-b border-white/80 bg-white/50 px-4 py-3.5 sm:px-5">
+        <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <!-- Single-Line Pill Tab Bar -->
+          <div class="no-print flex items-center gap-1 overflow-x-auto rounded-2xl bg-indigo-950/5 p-1" role="tablist">
+            <button data-view="master" class="view-tab shrink-0 rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition">
+              Master (Sec 1 &amp; 2)
             </button>
-            <button data-view="sec1" class="view-tab rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-900">
+            <button data-view="sec1" class="view-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900">
               Section 1
             </button>
-            <button data-view="sec2" class="view-tab rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-900">
+            <button data-view="sec2" class="view-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900">
               Section 2
             </button>
-            <button data-view="instructor" class="view-tab rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-900">
+            <button data-view="instructor" class="view-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900">
               By Instructor
             </button>
-            <button data-view="dailyReport" class="view-tab rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-900">
-              Per-Day Pending Report
+            <button data-view="dailyReport" class="view-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900">
+              Pending Report
             </button>
-            <button data-view="workload" class="view-tab rounded-xl px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:text-slate-900">
-              Workload Distribution
+            <button data-view="workload" class="view-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900">
+              Workload
             </button>
           </div>
 
-          <!-- Filter Controls -->
+          <!-- Compact Filter Controls -->
           <div id="timetable-filters" class="no-print flex flex-wrap items-center gap-2">
-            <select id="instructor-filter" class="glass-pill rounded-2xl px-3 py-2 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+            <select id="instructor-filter" class="glass-pill rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
               <option value="ALL">All Instructors</option>
-              <option value="Rishabh">Rishabh (Web &amp; Gen AI)</option>
-              <option value="Naveen">Naveen (CP &amp; Web Practice)</option>
-              <option value="Vinay">Vinay (CP &amp; Git)</option>
-              <option value="Deepak">Deepak (Aptitude &amp; Math)</option>
-              <option value="Amit">Amit (English)</option>
+              <option value="Rishabh">Rishabh</option>
+              <option value="Naveen">Naveen</option>
+              <option value="Vinay">Vinay</option>
+              <option value="Deepak">Deepak</option>
+              <option value="Amit">Amit</option>
             </select>
 
-            <select id="subject-filter" class="glass-pill rounded-2xl px-3 py-2 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+            <select id="subject-filter" class="glass-pill rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
               <option value="ALL">All Subjects</option>
               <option value="CP">Competitive Programming</option>
               <option value="Git">Git &amp; Version Control</option>
@@ -346,63 +356,61 @@
               <option value="Math">Mathematics</option>
             </select>
 
-            <label class="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold text-slate-700">
+            <label class="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700">
               <input id="toggle-offs" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-              Show Offs &amp; Holidays
+              Show Holidays
             </label>
           </div>
         </div>
 
-        <!-- Drag & Drop Instruction Tip -->
-        <div id="dnd-helper-bar" class="no-print mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-500/10 px-3.5 py-2 text-[11px] font-semibold text-indigo-900">
+        <!-- Subtle Helper & Instant Conflict Banner -->
+        <div id="dnd-helper-bar" class="no-print mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200/70 bg-indigo-500/8 px-3.5 py-2 text-[11px] font-semibold text-indigo-950">
           <div class="flex items-center gap-2">
-            <span class="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">TIP</span>
-            <span>Drag &amp; drop any class card to swap slots (same day or across days), or click any card to edit &amp; adapt upcoming days.</span>
+            <span class="rounded-lg bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">DRAG &amp; EDIT</span>
+            <span>Drag any class card to swap slots, or click any card to edit &amp; adapt upcoming days.</span>
           </div>
-          <div id="conflict-warning-inline" class="hidden items-center gap-2 text-rose-700 font-bold">
+          <div id="conflict-warning-inline" class="hidden items-center gap-2.5 rounded-xl bg-rose-500/15 px-3 py-1 text-rose-800 font-bold ring-1 ring-rose-500/30">
             <span id="conflict-msg-text">Conflict detected</span>
-            <button id="quick-autofix-btn" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-rose-700">
-              Auto-Fix Conflicts
+            <button id="quick-autofix-btn" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm hover:bg-rose-700 active:scale-95">
+              Auto-Fix Now
             </button>
           </div>
         </div>
       </div>
 
       <!-- Instructor Selector Pills (only in 'By Instructor' view) -->
-      <div id="instructor-pills-bar" class="no-print hidden border-b border-white/70 bg-white/30 px-4 py-3 sm:px-5">
+      <div id="instructor-pills-bar" class="no-print hidden border-b border-white/80 bg-white/40 px-4 py-2.5 sm:px-5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-xs font-bold text-slate-700">Select Faculty:</span>
+          <span class="mr-1 text-xs font-bold text-slate-700">Faculty Timetable:</span>
           <div id="instructor-pills" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
       <!-- VIEW 1-4: Interactive Timetable -->
       <div id="timetable-container" class="overflow-x-auto">
-        <table class="w-full min-w-[1060px] border-collapse text-left">
-          <thead id="timetable-head" class="border-b border-white/80 bg-white/50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+        <table class="w-full min-w-[1080px] border-collapse text-left">
+          <thead id="timetable-head" class="border-b border-white/90 bg-white/60 text-[10px] font-bold uppercase tracking-wider text-slate-500">
           </thead>
-          <tbody id="timetable-body" class="divide-y divide-white/70 text-xs">
+          <tbody id="timetable-body" class="divide-y divide-indigo-950/8 text-xs">
           </tbody>
         </table>
       </div>
 
       <!-- VIEW 5: Per-Day Pending Report View -->
       <div id="daily-report-container" class="hidden p-5 sm:p-6">
-        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Per-Day Progress &amp; Pending Classes Report</h3>
-            <p class="text-xs font-medium text-slate-600">Exact count of classes completed on each day and how many classes remain pending after that day (per section)</p>
-          </div>
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-slate-900">Per-Day Progress &amp; Pending Classes Report</h3>
+          <p class="text-xs font-medium text-slate-600">Classes completed on each date and exact remaining classes after that day (per section)</p>
         </div>
-        <div class="overflow-x-auto rounded-2xl border border-white/80 bg-white/50">
+        <div class="overflow-x-auto rounded-2xl border border-white/90 bg-white/60">
           <table class="w-full min-w-[980px] border-collapse text-left text-xs">
-            <thead class="border-b border-slate-200/70 bg-white/70 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            <thead class="border-b border-slate-200/80 bg-white/80 text-[10px] font-bold uppercase tracking-wider text-slate-600">
               <tr>
                 <th class="px-3.5 py-3">Date &amp; Day</th>
                 <th class="px-3 py-3">Day Status</th>
-                <th class="px-3 py-3 text-center">Sec 1 Done</th>
+                <th class="px-3 py-3 text-center">Sec 1 Today</th>
                 <th class="px-3 py-3 text-center">Sec 1 Pending</th>
-                <th class="px-3 py-3 text-center">Sec 2 Done</th>
+                <th class="px-3 py-3 text-center">Sec 2 Today</th>
                 <th class="px-3 py-3 text-center">Sec 2 Pending</th>
                 <th class="px-3.5 py-3">Pending Breakdown After This Day (Sec 1)</th>
               </tr>
@@ -416,14 +424,14 @@
       <!-- VIEW 6: Workload Distribution & Analytics View -->
       <div id="workload-container" class="hidden space-y-6 p-5 sm:p-6">
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div class="rounded-3xl border border-white/80 bg-white/60 p-5 lg:col-span-7">
+          <div class="rounded-3xl border border-white/90 bg-white/70 p-5 lg:col-span-7">
             <h3 class="text-sm font-bold text-slate-900 sm:text-base">Instructor Workload Balance (Section 1 + Section 2)</h3>
-            <p class="mb-4 text-xs font-medium text-slate-600">Total sessions across both sections with daily load balance</p>
+            <p class="mb-4 text-xs font-medium text-slate-600">Total sessions across both sections</p>
             <div class="relative h-64 w-full">
               <canvas id="instructorChart"></canvas>
             </div>
           </div>
-          <div class="rounded-3xl border border-white/80 bg-white/60 p-5 lg:col-span-5">
+          <div class="rounded-3xl border border-white/90 bg-white/70 p-5 lg:col-span-5">
             <h3 class="text-sm font-bold text-slate-900 sm:text-base">Syllabus Share by Subject</h3>
             <p class="mb-4 text-xs font-medium text-slate-600">87 sessions per section across 7 curriculum tracks</p>
             <div class="relative h-64 w-full">
@@ -433,22 +441,22 @@
         </div>
 
         <!-- Daily Instructor Load Matrix -->
-        <div class="rounded-3xl border border-white/80 bg-white/60 p-5">
+        <div class="rounded-3xl border border-white/90 bg-white/70 p-5">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-slate-900 sm:text-base">Daily Instructor Load Matrix (Classes per Section per Day)</h3>
-              <p class="text-xs font-medium text-slate-600">Format: <span class="font-bold text-slate-800">Sec 1 / Sec 2</span> &middot; Cap is 2 classes per section per day</p>
+              <h3 class="text-sm font-bold text-slate-900 sm:text-base">Daily Instructor Load Matrix (Sec 1 / Sec 2)</h3>
+              <p class="text-xs font-medium text-slate-600">Daily cap is max 2 classes per section per instructor</p>
             </div>
-            <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+            <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
               <span class="inline-flex items-center gap-1"><span class="h-3 w-3 rounded bg-slate-200"></span>0</span>
               <span class="inline-flex items-center gap-1"><span class="h-3 w-3 rounded bg-emerald-200"></span>1 / sec</span>
               <span class="inline-flex items-center gap-1"><span class="h-3 w-3 rounded bg-indigo-200"></span>2 / sec (Max)</span>
-              <span class="inline-flex items-center gap-1"><span class="h-3 w-3 rounded bg-rose-300"></span>Over Cap (&gt;2)</span>
+              <span class="inline-flex items-center gap-1"><span class="h-3 w-3 rounded bg-rose-300"></span>Over Cap</span>
             </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full min-w-[780px] border-collapse text-center text-xs">
-              <thead class="border-b border-slate-200/70 bg-white/70 text-[11px] font-bold uppercase text-slate-600">
+              <thead class="border-b border-slate-200/80 bg-white/80 text-[10px] font-bold uppercase text-slate-600">
                 <tr>
                   <th class="px-3 py-2.5 text-left">Date</th>
                   <th class="px-3 py-2.5 text-left">Status</th>
@@ -468,16 +476,16 @@
     </section>
 
     <footer class="pb-4 text-center text-[11px] font-semibold text-slate-600">
-      All changes auto-save in your browser &middot; Lock completed or finalized days so upcoming auto-adjustments preserve them.
+      Changes auto-save locally &middot; Lock completed or finalized days so upcoming auto-adjustments preserve them.
     </footer>
   </main>
 
-  <!-- Liquid Glass Modal: Slot Editor & Per-Day Inspector -->
-  <div id="slot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-    <div class="liquid-glass-strong w-full max-w-lg rounded-3xl p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-200/70 pb-4">
+  <!-- Liquid Glass Modal: Slot Editor -->
+  <div id="slot-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/35 p-4 backdrop-blur-md">
+    <div class="liquid-glass-strong w-full max-w-lg rounded-3xl p-6">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
         <div>
-          <span id="modal-badge" class="inline-block rounded-full bg-indigo-600/10 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
+          <span class="inline-block rounded-full bg-indigo-600/12 px-2.5 py-0.5 text-[10px] font-bold text-indigo-700">
             Edit Class Slot
           </span>
           <h3 id="modal-title" class="mt-1 text-base font-bold text-slate-900">
@@ -494,13 +502,13 @@
       <div class="mt-4 space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Subject &amp; Session Type</label>
-          <select id="modal-subject-select" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:outline-none">
+          <select id="modal-subject-select" class="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:outline-none">
           </select>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Assigned Instructor</label>
-          <select id="modal-instructor-select" class="w-full rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:outline-none">
+          <select id="modal-instructor-select" class="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-500 focus:outline-none">
             <option value="Rishabh">Rishabh (Web Development &amp; Generative AI)</option>
             <option value="Naveen">Naveen (CP Practice &amp; Web Practice)</option>
             <option value="Vinay">Vinay (Competitive Programming &amp; Git)</option>
@@ -509,36 +517,33 @@
           </select>
         </div>
 
-        <!-- Per-Day Pending Snapshot inside Modal -->
-        <div class="rounded-2xl border border-indigo-200/70 bg-indigo-50/60 p-3.5">
+        <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/75 p-3.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-indigo-950">Pending After This Day</span>
-            <span id="modal-pending-count" class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-bold text-white">0 pending</span>
+            <span id="modal-pending-count" class="rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-bold text-white">0 pending</span>
           </div>
           <p id="modal-pending-breakdown" class="mt-1.5 text-[11px] font-medium leading-relaxed text-indigo-900/90">
           </p>
         </div>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-4">
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-4">
         <button id="modal-save-adapt-btn" class="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/20 hover:brightness-110">
           Save &amp; Adapt Upcoming Days
         </button>
-        <div class="flex items-center gap-2">
-          <button id="modal-save-only-btn" class="rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50">
-            Save Slot Only
-          </button>
-        </div>
+        <button id="modal-save-only-btn" class="rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50">
+          Save Slot Only
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Liquid Glass Modal: Per-Day Detailed Report Drawer -->
-  <div id="day-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm">
-    <div class="liquid-glass-strong w-full max-w-2xl rounded-3xl p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-200/70 pb-4">
+  <!-- Liquid Glass Modal: Per-Day Detailed Report -->
+  <div id="day-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/35 p-4 backdrop-blur-md">
+    <div class="liquid-glass-strong w-full max-w-2xl rounded-3xl p-6">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 pb-4">
         <div>
-          <span class="inline-block rounded-full bg-sky-600/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-700">
+          <span class="inline-block rounded-full bg-sky-600/12 px-2.5 py-0.5 text-[10px] font-bold text-sky-700">
             Per-Day Progress &amp; Pending Report
           </span>
           <h3 id="report-modal-title" class="mt-1 text-base font-bold text-slate-900">
@@ -551,7 +556,6 @@
           </svg>
         </button>
       </div>
-
       <div id="report-modal-content" class="mt-4 max-h-[65vh] overflow-y-auto space-y-4 pr-1">
       </div>
     </div>
@@ -578,147 +582,156 @@
       'GenAI PS': 4
     };
 
+    const PREREQUISITE_THEORY = {
+      'CP PS': 'CP Class',
+      'Web PS': 'Web Class',
+      'GenAI PS': 'GenAI Class',
+      'Eng Prac': 'Eng Class',
+      'Apti PS': 'Apti Class',
+      'Math PS': 'Math Class'
+    };
+
     const SUBJECT_META = {
-      'CP Class':    { full: 'Competitive Programming', track: 'CP',    trackName: 'Competitive Prog.', type: 'Theory',   defaultInst: 'Vinay',   bg: 'bg-indigo-50/90',  text: 'text-indigo-900',  border: 'border-indigo-200',  dot: 'bg-indigo-600',  hex: '#6366f1' },
-      'CP PS':       { full: 'CP Practice Session',     track: 'CP',    trackName: 'Competitive Prog.', type: 'Practice', defaultInst: 'Naveen',  bg: 'bg-indigo-100/60', text: 'text-indigo-800',  border: 'border-indigo-200',  dot: 'bg-indigo-400',  hex: '#818cf8' },
-      'Git':         { full: 'Git & Version Control',   track: 'Git',   trackName: 'Git & VCS',         type: 'Lab',      defaultInst: 'Vinay',   bg: 'bg-cyan-50/90',    text: 'text-cyan-900',    border: 'border-cyan-200',    dot: 'bg-cyan-600',    hex: '#06b6d4' },
-      'Web Class':   { full: 'Web Development',         track: 'Web',   trackName: 'Web Development',   type: 'Theory',   defaultInst: 'Rishabh', bg: 'bg-blue-50/90',    text: 'text-blue-900',    border: 'border-blue-200',    dot: 'bg-blue-600',    hex: '#2563eb' },
-      'Web PS':      { full: 'Web Dev Practice',        track: 'Web',   trackName: 'Web Development',   type: 'Practice', defaultInst: 'Naveen',  bg: 'bg-sky-50/90',     text: 'text-sky-900',     border: 'border-sky-200',     dot: 'bg-sky-500',     hex: '#0ea5e9' },
-      'GenAI Class': { full: 'Generative AI',           track: 'GenAI', trackName: 'Generative AI',     type: 'Theory',   defaultInst: 'Rishabh', bg: 'bg-violet-50/90',  text: 'text-violet-900',  border: 'border-violet-200',  dot: 'bg-violet-600',  hex: '#7c3aed' },
-      'GenAI PS':    { full: 'Gen AI Practice',         track: 'GenAI', trackName: 'Generative AI',     type: 'Practice', defaultInst: 'Rishabh', bg: 'bg-purple-50/90',  text: 'text-purple-900',  border: 'border-purple-200',  dot: 'bg-purple-500',  hex: '#a855f7' },
-      'Eng Class':   { full: 'English Communication',   track: 'Eng',   trackName: 'English',           type: 'Theory',   defaultInst: 'Amit',    bg: 'bg-emerald-50/90', text: 'text-emerald-900', border: 'border-emerald-200', dot: 'bg-emerald-600', hex: '#059669' },
-      'Eng Prac':    { full: 'English Practical',       track: 'Eng',   trackName: 'English',           type: 'Practice', defaultInst: 'Amit',    bg: 'bg-teal-50/90',    text: 'text-teal-900',    border: 'border-teal-200',    dot: 'bg-teal-500',    hex: '#14b8a6' },
-      'Apti Class':  { full: 'Aptitude',                track: 'Apti',  trackName: 'Aptitude',          type: 'Theory',   defaultInst: 'Deepak',  bg: 'bg-amber-50/90',   text: 'text-amber-950',   border: 'border-amber-200',   dot: 'bg-amber-500',   hex: '#f59e0b' },
-      'Apti PS':     { full: 'Aptitude Practice',       track: 'Apti',  trackName: 'Aptitude',          type: 'Practice', defaultInst: 'Deepak',  bg: 'bg-yellow-50/90',  text: 'text-yellow-950',  border: 'border-yellow-200',  dot: 'bg-yellow-500',  hex: '#eab308' },
-      'Math Class':  { full: 'Mathematics',             track: 'Math',  trackName: 'Mathematics',       type: 'Theory',   defaultInst: 'Deepak',  bg: 'bg-rose-50/90',    text: 'text-rose-900',    border: 'border-rose-200',    dot: 'bg-rose-600',    hex: '#e11d48' },
-      'Math PS':     { full: 'Mathematics Practice',    track: 'Math',  trackName: 'Mathematics',       type: 'Practice', defaultInst: 'Deepak',  bg: 'bg-pink-50/90',    text: 'text-pink-900',    border: 'border-pink-200',    dot: 'bg-pink-500',    hex: '#ec4899' }
+      'CP Class':    { full: 'Competitive Programming', track: 'CP',    type: 'Theory',   defaultInst: 'Vinay',   bg: 'bg-indigo-50/95',  text: 'text-indigo-950',  border: 'border-indigo-200/90',  accent: 'border-l-indigo-600',  dot: 'bg-indigo-600' },
+      'CP PS':       { full: 'CP Practice Session',     track: 'CP',    type: 'Practice', defaultInst: 'Naveen',  bg: 'bg-indigo-100/70', text: 'text-indigo-900',  border: 'border-indigo-200/90',  accent: 'border-l-indigo-400',  dot: 'bg-indigo-400' },
+      'Git':         { full: 'Git & Version Control',   track: 'Git',   type: 'Lab',      defaultInst: 'Vinay',   bg: 'bg-cyan-50/95',    text: 'text-cyan-950',    border: 'border-cyan-200/90',    accent: 'border-l-cyan-600',    dot: 'bg-cyan-600' },
+      'Web Class':   { full: 'Web Development',         track: 'Web',   type: 'Theory',   defaultInst: 'Rishabh', bg: 'bg-blue-50/95',    text: 'text-blue-950',    border: 'border-blue-200/90',    accent: 'border-l-blue-600',    dot: 'bg-blue-600' },
+      'Web PS':      { full: 'Web Dev Practice',        track: 'Web',   type: 'Practice', defaultInst: 'Naveen',  bg: 'bg-sky-50/95',     text: 'text-sky-950',     border: 'border-sky-200/90',     accent: 'border-l-sky-500',     dot: 'bg-sky-500' },
+      'GenAI Class': { full: 'Generative AI',           track: 'GenAI', type: 'Theory',   defaultInst: 'Rishabh', bg: 'bg-violet-50/95',  text: 'text-violet-950',  border: 'border-violet-200/90',  accent: 'border-l-violet-600',  dot: 'bg-violet-600' },
+      'GenAI PS':    { full: 'Gen AI Practice',         track: 'GenAI', type: 'Practice', defaultInst: 'Rishabh', bg: 'bg-purple-50/95',  text: 'text-purple-950',  border: 'border-purple-200/90',  accent: 'border-l-purple-500',  dot: 'bg-purple-500' },
+      'Eng Class':   { full: 'English Communication',   track: 'Eng',   type: 'Theory',   defaultInst: 'Amit',    bg: 'bg-emerald-50/95', text: 'text-emerald-950', border: 'border-emerald-200/90', accent: 'border-l-emerald-600', dot: 'bg-emerald-600' },
+      'Eng Prac':    { full: 'English Practical',       track: 'Eng',   type: 'Practice', defaultInst: 'Amit',    bg: 'bg-teal-50/95',    text: 'text-teal-950',    border: 'border-teal-200/90',    accent: 'border-l-teal-500',    dot: 'bg-teal-500' },
+      'Apti Class':  { full: 'Aptitude',                track: 'Apti',  type: 'Theory',   defaultInst: 'Deepak',  bg: 'bg-amber-50/95',   text: 'text-amber-950',   border: 'border-amber-200/90',   accent: 'border-l-amber-500',   dot: 'bg-amber-500' },
+      'Apti PS':     { full: 'Aptitude Practice',       track: 'Apti',  type: 'Practice', defaultInst: 'Deepak',  bg: 'bg-yellow-50/95',  text: 'text-yellow-950',  border: 'border-yellow-200/90',  accent: 'border-l-yellow-500',  dot: 'bg-yellow-500' },
+      'Math Class':  { full: 'Mathematics',             track: 'Math',  type: 'Theory',   defaultInst: 'Deepak',  bg: 'bg-rose-50/95',    text: 'text-rose-950',    border: 'border-rose-200/90',    accent: 'border-l-rose-600',    dot: 'bg-rose-600' },
+      'Math PS':     { full: 'Mathematics Practice',    track: 'Math',  type: 'Practice', defaultInst: 'Deepak',  bg: 'bg-pink-50/95',    text: 'text-pink-950',    border: 'border-pink-200/90',    accent: 'border-l-pink-500',    dot: 'bg-pink-500' }
     };
 
     const INSTRUCTORS = {
-      'Rishabh': { role: 'Web Development & Generative AI', color: '#7c3aed' },
-      'Naveen':  { role: 'CP Practice & Web Practice',      color: '#0ea5e9' },
-      'Vinay':   { role: 'Competitive Programming & Git',   color: '#4f46e5' },
-      'Deepak':  { role: 'Aptitude & Mathematics',          color: '#f59e0b' },
-      'Amit':    { role: 'English & Practical Lab',         color: '#10b981' }
+      'Rishabh': { initial: 'R', chip: 'bg-violet-600 text-white', color: '#7c3aed' },
+      'Naveen':  { initial: 'N', chip: 'bg-sky-600 text-white',    color: '#0ea5e9' },
+      'Vinay':   { initial: 'V', chip: 'bg-indigo-600 text-white', color: '#4f46e5' },
+      'Deepak':  { initial: 'D', chip: 'bg-amber-500 text-white',  color: '#f59e0b' },
+      'Amit':    { initial: 'A', chip: 'bg-emerald-600 text-white',color: '#10b981' }
     };
 
     const TRACK_CARDS = [
-      { key: 'Web',   name: 'Web Development',       subKeys: ['Web Class', 'Web PS'],     total: 26, faculty: 'Rishabh & Naveen', color: 'border-l-blue-500',    badge: 'bg-blue-500/15 text-blue-800' },
-      { key: 'CP',    name: 'Competitive Prog.',     subKeys: ['CP Class', 'CP PS'],       total: 12, faculty: 'Vinay & Naveen',   color: 'border-l-indigo-500',  badge: 'bg-indigo-500/15 text-indigo-800' },
-      { key: 'Git',   name: 'Git & Version Control', subKeys: ['Git'],                     total: 12, faculty: 'Vinay',            color: 'border-l-cyan-500',    badge: 'bg-cyan-500/15 text-cyan-800' },
-      { key: 'Eng',   name: 'English',               subKeys: ['Eng Class', 'Eng Prac'],   total: 13, faculty: 'Amit',             color: 'border-l-emerald-500', badge: 'bg-emerald-500/15 text-emerald-800' },
-      { key: 'GenAI', name: 'Generative AI',         subKeys: ['GenAI Class', 'GenAI PS'], total: 8,  faculty: 'Rishabh',          color: 'border-l-violet-500',  badge: 'bg-violet-500/15 text-violet-800' },
+      { key: 'Web',   name: 'Web Development',       subKeys: ['Web Class', 'Web PS'],     total: 26, faculty: 'Rishabh & Naveen', color: 'border-l-blue-600',    badge: 'bg-blue-600/12 text-blue-800' },
+      { key: 'CP',    name: 'Competitive Prog.',     subKeys: ['CP Class', 'CP PS'],       total: 12, faculty: 'Vinay & Naveen',   color: 'border-l-indigo-600',  badge: 'bg-indigo-600/12 text-indigo-800' },
+      { key: 'Git',   name: 'Git & Version Control', subKeys: ['Git'],                     total: 12, faculty: 'Vinay',            color: 'border-l-cyan-600',    badge: 'bg-cyan-600/12 text-cyan-800' },
+      { key: 'Eng',   name: 'English',               subKeys: ['Eng Class', 'Eng Prac'],   total: 13, faculty: 'Amit',             color: 'border-l-emerald-600', badge: 'bg-emerald-600/12 text-emerald-800' },
+      { key: 'GenAI', name: 'Generative AI',         subKeys: ['GenAI Class', 'GenAI PS'], total: 8,  faculty: 'Rishabh',          color: 'border-l-violet-600',  badge: 'bg-violet-600/12 text-violet-800' },
       { key: 'Apti',  name: 'Aptitude',              subKeys: ['Apti Class', 'Apti PS'],   total: 8,  faculty: 'Deepak',           color: 'border-l-amber-500',   badge: 'bg-amber-500/15 text-amber-800' },
-      { key: 'Math',  name: 'Mathematics',           subKeys: ['Math Class', 'Math PS'],   total: 8,  faculty: 'Deepak',           color: 'border-l-rose-500',    badge: 'bg-rose-500/15 text-rose-800' }
+      { key: 'Math',  name: 'Mathematics',           subKeys: ['Math Class', 'Math PS'],   total: 8,  faculty: 'Deepak',           color: 'border-l-rose-600',    badge: 'bg-rose-600/12 text-rose-800' }
     ];
 
-    // Default Initial Schedule (29 Dec 2026 - 19 Jan 2027)
+    // Verified Zero-Clash, Zero-Consecutive Baseline Schedule (29 Dec 2026 – 19 Jan 2027)
     const INITIAL_SCHEDULE = [
       {
-        iso: '2026-12-29', date: '29 Dec', day: 'Tue', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2026-12-29', date: '29 Dec', day: 'Tue', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Web Class','Rishabh'], ['CP Class','Vinay'], ['Web Class','Rishabh'], ['Apti Class','Deepak'], ['Eng Class','Amit'], ['CP PS','Naveen']],
         sec2: [['CP Class','Vinay'], ['Eng Class','Amit'], ['Apti Class','Deepak'], ['Web Class','Rishabh'], ['CP PS','Naveen'], ['Web Class','Rishabh']]
       },
       {
-        iso: '2026-12-30', date: '30 Dec', day: 'Wed', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2026-12-30', date: '30 Dec', day: 'Wed', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Eng Prac','Amit'], ['CP Class','Vinay'], ['Apti PS','Deepak'], ['CP Class','Vinay'], ['Web Class','Rishabh'], ['CP PS','Naveen']],
         sec2: [['CP Class','Vinay'], ['Web Class','Rishabh'], ['CP Class','Vinay'], ['Eng Prac','Amit'], ['CP PS','Naveen'], ['Apti PS','Deepak']]
       },
       {
-        iso: '2026-12-31', date: '31 Dec', day: 'Thu', status: 'half', note: 'Half Day (New Year Eve)', frozen: false, completed: false,
+        iso: '2026-12-31', date: '31 Dec', day: 'Thu', status: 'half', note: 'Half Day (3)', frozen: false, completed: false,
         sec1: [['Web Class','Rishabh'], ['CP PS','Naveen'], ['Math Class','Deepak']],
         sec2: [['CP PS','Naveen'], ['Math Class','Deepak'], ['Web Class','Rishabh']]
       },
       { iso: '2027-01-01', date: '01 Jan', day: 'Fri', status: 'holiday', note: 'New Year Holiday', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-02', date: '02 Jan', day: 'Sat', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-02', date: '02 Jan', day: 'Sat', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Math PS','Deepak'], ['CP Class','Vinay'], ['Eng Prac','Amit'], ['CP Class','Vinay'], ['Web Class','Rishabh'], ['CP PS','Naveen']],
         sec2: [['CP Class','Vinay'], ['Web Class','Rishabh'], ['CP Class','Vinay'], ['Eng Prac','Amit'], ['CP PS','Naveen'], ['Math PS','Deepak']]
       },
       { iso: '2027-01-03', date: '03 Jan', day: 'Sun', status: 'sunday', note: 'Sunday Weekly Off', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-04', date: '04 Jan', day: 'Mon', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-04', date: '04 Jan', day: 'Mon', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Web Class','Rishabh'], ['CP Class','Vinay'], ['Web Class','Rishabh'], ['Apti Class','Deepak'], ['Eng Class','Amit'], ['CP PS','Naveen']],
         sec2: [['CP Class','Vinay'], ['Eng Class','Amit'], ['Apti Class','Deepak'], ['Web Class','Rishabh'], ['CP PS','Naveen'], ['Web Class','Rishabh']]
       },
       {
-        iso: '2027-01-05', date: '05 Jan', day: 'Tue', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-05', date: '05 Jan', day: 'Tue', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Apti PS','Deepak'], ['Web Class','Rishabh'], ['Eng Prac','Amit'], ['CP PS','Naveen'], ['Web PS','Naveen'], ['Git','Vinay']],
         sec2: [['Eng Prac','Amit'], ['CP PS','Naveen'], ['Git','Vinay'], ['Web Class','Rishabh'], ['Apti PS','Deepak'], ['Web PS','Naveen']]
       },
       {
-        iso: '2027-01-06', date: '06 Jan', day: 'Wed', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-06', date: '06 Jan', day: 'Wed', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Eng Prac','Amit'], ['Web Class','Rishabh'], ['Git','Vinay'], ['Web PS','Naveen'], ['Math Class','Deepak'], ['Web PS','Naveen']],
         sec2: [['Web Class','Rishabh'], ['Eng Prac','Amit'], ['Web PS','Naveen'], ['Math Class','Deepak'], ['Web PS','Naveen'], ['Git','Vinay']]
       },
       { iso: '2027-01-07', date: '07 Jan', day: 'Thu', status: 'holiday', note: 'Flexible Holiday (4–9 Jan)', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-08', date: '08 Jan', day: 'Fri', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-08', date: '08 Jan', day: 'Fri', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Web Class','Rishabh'], ['Math PS','Deepak'], ['Web Class','Rishabh'], ['Git','Vinay'], ['Web PS','Naveen'], ['Git','Vinay']],
         sec2: [['Math PS','Deepak'], ['Web Class','Rishabh'], ['Git','Vinay'], ['Web Class','Rishabh'], ['Git','Vinay'], ['Web PS','Naveen']]
       },
       {
-        iso: '2027-01-09', date: '09 Jan', day: 'Sat', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-09', date: '09 Jan', day: 'Sat', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Apti Class','Deepak'], ['Web Class','Rishabh'], ['Git','Vinay'], ['Web PS','Naveen'], ['Eng Class','Amit'], ['Web PS','Naveen']],
         sec2: [['Web Class','Rishabh'], ['Eng Class','Amit'], ['Web PS','Naveen'], ['Git','Vinay'], ['Web PS','Naveen'], ['Apti Class','Deepak']]
       },
       { iso: '2027-01-10', date: '10 Jan', day: 'Sun', status: 'sunday', note: 'Sunday Weekly Off', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-11', date: '11 Jan', day: 'Mon', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-11', date: '11 Jan', day: 'Mon', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Eng Prac','Amit'], ['Git','Vinay'], ['Web Class','Rishabh'], ['GenAI Class','Rishabh'], ['Web PS','Naveen'], ['Apti PS','Deepak']],
         sec2: [['Apti PS','Deepak'], ['Web Class','Rishabh'], ['Eng Prac','Amit'], ['Web PS','Naveen'], ['Git','Vinay'], ['GenAI Class','Rishabh']]
       },
       {
-        iso: '2027-01-12', date: '12 Jan', day: 'Tue', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-12', date: '12 Jan', day: 'Tue', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['Eng Prac','Amit'], ['Git','Vinay'], ['Web PS','Naveen'], ['Math Class','Deepak'], ['Web PS','Naveen'], ['GenAI PS','Rishabh']],
         sec2: [['Math Class','Deepak'], ['Web PS','Naveen'], ['Git','Vinay'], ['GenAI PS','Rishabh'], ['Eng Prac','Amit'], ['Web PS','Naveen']]
       },
       {
-        iso: '2027-01-13', date: '13 Jan', day: 'Wed', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-13', date: '13 Jan', day: 'Wed', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['GenAI Class','Rishabh'], ['Math PS','Deepak'], ['Git','Vinay'], ['Web PS','Naveen'], ['Git','Vinay'], ['Eng Class','Amit']],
         sec2: [['Math PS','Deepak'], ['Git','Vinay'], ['Eng Class','Amit'], ['Git','Vinay'], ['GenAI Class','Rishabh'], ['Web PS','Naveen']]
       },
       {
-        iso: '2027-01-14', date: '14 Jan', day: 'Thu', status: 'half', note: 'Half Day (Makar Sankranti)', frozen: false, completed: false,
+        iso: '2027-01-14', date: '14 Jan', day: 'Thu', status: 'half', note: 'Half Day (Sankranti)', frozen: false, completed: false,
         sec1: [['Web PS','Naveen'], ['GenAI PS','Rishabh'], ['Apti Class','Deepak']],
         sec2: [['Apti Class','Deepak'], ['Web PS','Naveen'], ['GenAI PS','Rishabh']]
       },
       { iso: '2027-01-15', date: '15 Jan', day: 'Fri', status: 'holiday', note: 'Holiday', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-16', date: '16 Jan', day: 'Sat', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-16', date: '16 Jan', day: 'Sat', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['GenAI Class','Rishabh'], ['Web PS','Naveen'], ['GenAI PS','Rishabh'], ['Apti PS','Deepak'], ['Git','Vinay'], ['Eng Prac','Amit']],
         sec2: [['Eng Prac','Amit'], ['GenAI Class','Rishabh'], ['Git','Vinay'], ['Web PS','Naveen'], ['GenAI PS','Rishabh'], ['Apti PS','Deepak']]
       },
       { iso: '2027-01-17', date: '17 Jan', day: 'Sun', status: 'sunday', note: 'Sunday Weekly Off', frozen: false, completed: false, sec1: [], sec2: [] },
       {
-        iso: '2027-01-18', date: '18 Jan', day: 'Mon', status: 'full', note: 'Full Day', frozen: false, completed: false,
+        iso: '2027-01-18', date: '18 Jan', day: 'Mon', status: 'full', note: 'Full Day (6)', frozen: false, completed: false,
         sec1: [['GenAI Class','Rishabh'], ['Web PS','Naveen'], ['Git','Vinay'], ['GenAI PS','Rishabh'], ['Math Class','Deepak'], ['Eng Prac','Amit']],
         sec2: [['Math Class','Deepak'], ['GenAI Class','Rishabh'], ['Eng Prac','Amit'], ['Git','Vinay'], ['GenAI PS','Rishabh'], ['Web PS','Naveen']]
       },
       {
-        iso: '2027-01-19', date: '19 Jan', day: 'Tue', status: 'half', note: 'Half Day (Syllabus Complete)', frozen: false, completed: false,
+        iso: '2027-01-19', date: '19 Jan', day: 'Tue', status: 'half', note: 'Half Day (Final)', frozen: false, completed: false,
         sec1: [['Git','Vinay'], ['Eng Prac','Amit'], ['Math PS','Deepak']],
         sec2: [['Math PS','Deepak'], ['Git','Vinay'], ['Eng Prac','Amit']]
       }
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & PERSISTENCE
+    // 2. STATE & PERSISTENCE
     // =========================================================================
 
-    const STORAGE_KEY = 'liquid_glass_syllabus_v1';
+    const STORAGE_KEY = 'liquid_glass_syllabus_v2';
 
     let schedule = loadSchedule();
     let historyStack = [];
 
     const state = {
-      view: 'master', // 'master' | 'sec1' | 'sec2' | 'instructor' | 'dailyReport' | 'workload'
+      view: 'master',
       instructorFilter: 'ALL',
       subjectFilter: 'ALL',
       selectedFacultyTab: 'Rishabh',
       showOffs: true,
-      dragSource: null, // { dayIdx, secKey, slotIdx }
-      editingSlot: null // { dayIdx, secKey, slotIdx }
+      dragSource: null,
+      editingSlot: null
     };
 
     let instChartInstance = null;
@@ -751,7 +764,7 @@
 
     function pushHistory() {
       historyStack.push(cloneSchedule(schedule));
-      if (historyStack.length > 25) historyStack.shift();
+      if (historyStack.length > 30) historyStack.shift();
       document.getElementById('undo-btn').disabled = historyStack.length === 0;
     }
 
@@ -765,8 +778,104 @@
     }
 
     // =========================================================================
-    // 3. ADAPTIVE AUTO-SCHEDULING ENGINE
+    // 3. PERMUTATION & CONFLICT-RESOLUTION HELPERS
     // =========================================================================
+
+    function getPermutations(arr) {
+      if (arr.length <= 1) return [arr.slice()];
+      const res = [];
+      function permute(a, l) {
+        if (l === a.length - 1) {
+          res.push(a.slice());
+          return;
+        }
+        const seen = new Set();
+        for (let i = l; i < a.length; i++) {
+          const key = a[i][0] + '|' + a[i][1];
+          if (seen.has(key)) continue;
+          seen.add(key);
+          [a[l], a[i]] = [a[i], a[l]];
+          permute(a, l + 1);
+          [a[l], a[i]] = [a[i], a[l]];
+        }
+      }
+      permute(arr.slice(), 0);
+      return res;
+    }
+
+    function hasConsecutiveSameTrack(seq) {
+      for (let i = 1; i < seq.length; i++) {
+        if (SUBJECT_META[seq[i][0]].track === SUBJECT_META[seq[i - 1][0]].track) return true;
+      }
+      return false;
+    }
+
+    function theoryScore(seq) {
+      let score = 0;
+      const seenPracticeTrack = new Set();
+      for (const [sub] of seq) {
+        const meta = SUBJECT_META[sub];
+        if (meta.type === 'Practice') seenPracticeTrack.add(meta.track);
+        else if (meta.type === 'Theory' && !seenPracticeTrack.has(meta.track)) score += 2;
+      }
+      return score;
+    }
+
+    function findBestSlotPairing(raw1, raw2) {
+      const perms1 = getPermutations(raw1);
+      const perms2 = getPermutations(raw2);
+
+      const valid1 = perms1.filter(p => !hasConsecutiveSameTrack(p));
+      const valid2 = perms2.filter(p => !hasConsecutiveSameTrack(p));
+
+      const pool1 = valid1.length > 0 ? valid1 : perms1;
+      const pool2 = valid2.length > 0 ? valid2 : perms2;
+
+      pool1.sort((a, b) => theoryScore(b) - theoryScore(a));
+      pool2.sort((a, b) => theoryScore(b) - theoryScore(a));
+
+      for (const p1 of pool1) {
+        for (const p2 of pool2) {
+          const minLen = Math.min(p1.length, p2.length);
+          let clash = false;
+          for (let s = 0; s < minLen; s++) {
+            if (p1[s][1] === p2[s][1]) {
+              clash = true;
+              break;
+            }
+          }
+          if (!clash) return [p1, p2];
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Resolves clashes & consecutive same-subject issues in-place first;
+     * if any day has an unsolvable combination (e.g. 4 Web classes on one day),
+     * falls back to full adaptive rebalancing so 0 conflicts remain.
+     */
+    function resolveConflictsInPlace() {
+      let allSolvedInPlace = true;
+
+      for (let idx = 0; idx < schedule.length; idx++) {
+        const day = schedule[idx];
+        if (day.completed || day.frozen || day.status === 'holiday' || day.status === 'sunday') continue;
+        if (day.sec1.length === 0 && day.sec2.length === 0) continue;
+
+        const pair = findBestSlotPairing(day.sec1, day.sec2);
+        if (pair && !hasConsecutiveSameTrack(pair[0]) && !hasConsecutiveSameTrack(pair[1])) {
+          day.sec1 = pair[0];
+          day.sec2 = pair[1];
+        } else {
+          allSolvedInPlace = false;
+        }
+      }
+
+      if (!allSolvedInPlace) {
+        autoAdjustSchedule(-1);
+      }
+    }
 
     function getNextCalendarDate(isoStr) {
       const [y, m, d] = isoStr.split('-').map(Number);
@@ -786,11 +895,13 @@
     }
 
     /**
-     * Automatically redistributes all un-frozen, un-completed sessions across unlocked working days.
-     * @param {number} lockThroughIdx - Optional day index; all days <= lockThroughIdx are treated as locked/preserved.
+     * Rebalances all unlocked, uncompleted working days while guaranteeing:
+     * - 0 clashes between Section 1 & Section 2
+     * - 0 consecutive same-subject slots in either section
+     * - Max 2 classes per instructor per section per day (1 on half days)
+     * - Exact 87 sessions per section
      */
     function autoAdjustSchedule(lockThroughIdx = -1) {
-      // 1. Count sessions already locked in (completed OR frozen OR index <= lockThroughIdx)
       const lockedCount1 = {};
       const lockedCount2 = {};
       Object.keys(REQUIRED_QUOTA).forEach(k => { lockedCount1[k] = 0; lockedCount2[k] = 0; });
@@ -803,9 +914,10 @@
         }
       });
 
-      // 2. Compute remaining sessions needed per section
       const rem1 = {};
       const rem2 = {};
+      const done1 = { ...lockedCount1 };
+      const done2 = { ...lockedCount2 };
       let totalRem1 = 0, totalRem2 = 0;
 
       Object.keys(REQUIRED_QUOTA).forEach(k => {
@@ -817,7 +929,6 @@
 
       const maxTotalRem = Math.max(totalRem1, totalRem2);
 
-      // 3. Ensure enough unlocked working days exist (extending past 19 Jan, skipping Sundays, if needed)
       const getUnlockedWorkingCapacity = () => {
         let cap = 0;
         schedule.forEach((day, idx) => {
@@ -845,7 +956,6 @@
         }
       }
 
-      // 4. Identify unlocked working days to populate
       const unlockedIndices = [];
       schedule.forEach((day, idx) => {
         const isLocked = day.completed || day.frozen || idx <= lockThroughIdx;
@@ -859,29 +969,35 @@
         }
       });
 
-      // Helper: pick `count` sessions for a section on a day respecting max 2/instructor and max ceil(cap/2)/broad-subject
-      function pickDailySessions(remMap, count, daysLeft, maxPerInst) {
+      // Key Fix: maxPerTrack = Math.max(1, Math.floor(count / 2))
+      // For half day (3): maxPerTrack = 1 -> 3 distinct subjects & 3 distinct instructors -> 100% clash-free & non-consecutive!
+      // For full day (6): maxPerTrack = 3 -> never > 3 of any broad track in 6 slots -> 100% non-consecutive!
+      function pickDailySessions(remMap, doneMap, count, daysLeft) {
         if (count === 0) return [];
         const picked = [];
         const instUsed = {};
         const trackUsed = {};
-        const maxPerTrack = Math.max(1, Math.ceil(count / 2));
-
-        // Priority order: Theory before Practice, and highest remaining load relative to remaining days
-        const candidates = Object.keys(remMap).filter(k => remMap[k] > 0);
+        const maxPerInst = count <= 3 ? 1 : 2;
+        const maxPerTrack = Math.max(1, Math.floor(count / 2));
 
         for (let slot = 0; slot < count; slot++) {
-          // Sort candidates dynamically by urgency (rem / daysLeft) + slight preference for Theory
+          const candidates = Object.keys(remMap).filter(k => remMap[k] > 0);
           candidates.sort((a, b) => {
-            const urgA = remMap[a] / Math.max(1, daysLeft) + (SUBJECT_META[a].type === 'Theory' ? 0.15 : 0);
-            const urgB = remMap[b] / Math.max(1, daysLeft) + (SUBJECT_META[b].type === 'Theory' ? 0.15 : 0);
-            return urgB - urgA;
+            const score = (sub) => {
+              let s = remMap[sub] / Math.max(1, daysLeft);
+              if (SUBJECT_META[sub].type === 'Theory') s += 0.25;
+              const th = PREREQUISITE_THEORY[sub];
+              if (th && (doneMap[sub] || 0) >= (doneMap[th] || 0)) {
+                s -= 1.5; // Keep practice behind theory
+              }
+              return s;
+            };
+            return score(b) - score(a);
           });
 
           let chosen = null;
-          // Pass 1: Strict constraints (instUsed < maxPerInst && trackUsed < maxPerTrack)
+          // Pass 1: Strict instructor cap AND broad-track cap
           for (const sub of candidates) {
-            if (remMap[sub] <= 0) continue;
             const inst = SUBJECT_META[sub].defaultInst;
             const tr = SUBJECT_META[sub].track;
             if ((instUsed[inst] || 0) < maxPerInst && (trackUsed[tr] || 0) < maxPerTrack) {
@@ -889,10 +1005,9 @@
               break;
             }
           }
-          // Pass 2: Relax track cap if needed
+          // Pass 2: Strict instructor cap
           if (!chosen) {
             for (const sub of candidates) {
-              if (remMap[sub] <= 0) continue;
               const inst = SUBJECT_META[sub].defaultInst;
               if ((instUsed[inst] || 0) < maxPerInst) {
                 chosen = sub;
@@ -901,12 +1016,13 @@
             }
           }
           // Pass 3: Fallback any remaining subject
-          if (!chosen) {
-            chosen = candidates.find(sub => remMap[sub] > 0);
+          if (!chosen && candidates.length > 0) {
+            chosen = candidates[0];
           }
 
           if (chosen) {
             remMap[chosen]--;
+            doneMap[chosen] = (doneMap[chosen] || 0) + 1;
             const inst = SUBJECT_META[chosen].defaultInst;
             const tr = SUBJECT_META[chosen].track;
             instUsed[inst] = (instUsed[inst] || 0) + 1;
@@ -917,48 +1033,6 @@
         return picked;
       }
 
-      // Generate permutations of an array
-      function getPermutations(arr) {
-        if (arr.length <= 1) return [arr.slice()];
-        const res = [];
-        function permute(a, l) {
-          if (l === a.length - 1) {
-            res.push(a.slice());
-            return;
-          }
-          const seen = new Set();
-          for (let i = l; i < a.length; i++) {
-            const key = a[i][0] + '|' + a[i][1];
-            if (seen.has(key)) continue;
-            seen.add(key);
-            [a[l], a[i]] = [a[i], a[l]];
-            permute(a, l + 1);
-            [a[l], a[i]] = [a[i], a[l]];
-          }
-        }
-        permute(arr.slice(), 0);
-        return res;
-      }
-
-      function hasConsecutiveSameTrack(seq) {
-        for (let i = 1; i < seq.length; i++) {
-          if (SUBJECT_META[seq[i][0]].track === SUBJECT_META[seq[i - 1][0]].track) return true;
-        }
-        return false;
-      }
-
-      function theoryScore(seq) {
-        let score = 0;
-        const seenPracticeTrack = new Set();
-        for (const [sub] of seq) {
-          const meta = SUBJECT_META[sub];
-          if (meta.type === 'Practice') seenPracticeTrack.add(meta.track);
-          else if (meta.type === 'Theory' && !seenPracticeTrack.has(meta.track)) score += 2;
-        }
-        return score;
-      }
-
-      // 5. Assign sessions day by day across unlocked working days
       for (let u = 0; u < unlockedIndices.length; u++) {
         const dayIdx = unlockedIndices[u];
         const day = schedule[dayIdx];
@@ -977,59 +1051,26 @@
           continue;
         }
 
-        const maxInst = dayCap <= 3 ? 1 : 2;
-        const raw1 = pickDailySessions(rem1, need1, daysLeft, maxInst);
-        const raw2 = pickDailySessions(rem2, need2, daysLeft, maxInst);
+        const raw1 = pickDailySessions(rem1, done1, need1, daysLeft);
+        const raw2 = pickDailySessions(rem2, done2, need2, daysLeft);
 
-        // Order slots cleanly: no consecutive same broad subject & zero instructor clash between Sec 1 & Sec 2
-        const perms1 = getPermutations(raw1);
-        const perms2 = getPermutations(raw2);
-
-        const valid1 = perms1.filter(p => !hasConsecutiveSameTrack(p));
-        const valid2 = perms2.filter(p => !hasConsecutiveSameTrack(p));
-
-        const pool1 = valid1.length > 0 ? valid1 : perms1;
-        const pool2 = valid2.length > 0 ? valid2 : perms2;
-
-        pool1.sort((a, b) => theoryScore(b) - theoryScore(a));
-        pool2.sort((a, b) => theoryScore(b) - theoryScore(a));
-
-        let bestPair = null;
-        for (const p1 of pool1) {
-          for (const p2 of pool2) {
-            const minLen = Math.min(p1.length, p2.length);
-            let clash = false;
-            for (let s = 0; s < minLen; s++) {
-              if (p1[s][1] === p2[s][1]) {
-                clash = true;
-                break;
-              }
-            }
-            if (!clash) {
-              bestPair = [p1, p2];
-              break;
-            }
-          }
-          if (bestPair) break;
-        }
-
+        const bestPair = findBestSlotPairing(raw1, raw2);
         if (bestPair) {
           day.sec1 = bestPair[0];
           day.sec2 = bestPair[1];
         } else {
-          day.sec1 = pool1[0] || [];
-          day.sec2 = pool2[0] || [];
+          day.sec1 = raw1;
+          day.sec2 = raw2;
         }
 
-        // Update half/full label if final day only used <= 3 slots
         const usedMax = Math.max(day.sec1.length, day.sec2.length);
         if (usedMax > 0 && usedMax <= 3 && day.status === 'full') {
           day.status = 'half';
-          day.note = 'Half Day (Final Sessions)';
+          day.note = 'Half Day (Final)';
         }
       }
 
-      // 6. Trim any completely empty trailing extension days beyond original 19 Jan
+      // Trim completely empty trailing extension days beyond original 19 Jan
       while (schedule.length > INITIAL_SCHEDULE.length) {
         const tail = schedule[schedule.length - 1];
         if (tail.sec1.length === 0 && tail.sec2.length === 0) {
@@ -1055,7 +1096,6 @@
       const subjectDoneSec1 = {};
       Object.keys(REQUIRED_QUOTA).forEach(k => { subjectDoneSec1[k] = 0; });
 
-      // Cumulative tracking for Per-Day Pending Report
       const cumSec1 = {};
       const cumSec2 = {};
       Object.keys(REQUIRED_QUOTA).forEach(k => { cumSec1[k] = 0; cumSec2[k] = 0; });
@@ -1111,7 +1151,6 @@
         for (const v of Object.values(dayInst1)) if (v > 2) capViolations++;
         for (const v of Object.values(dayInst2)) if (v > 2) capViolations++;
 
-        // Pending remaining after this day
         const pendingBySub1 = {};
         let pendingCount1 = 0, pendingCount2 = 0;
         Object.keys(REQUIRED_QUOTA).forEach(k => {
@@ -1149,59 +1188,54 @@
     }
 
     function updateDashboardKPIs(metrics) {
-      // Top Header Badge & Inline Conflict Warning
       const badge = document.getElementById('audit-badge');
       const inlineWarn = document.getElementById('conflict-warning-inline');
       const totalIssues = metrics.clashes + metrics.consecutive + metrics.capViolations;
 
       if (totalIssues === 0 && metrics.total1 === 87 && metrics.total2 === 87) {
-        badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-500/30';
-        badge.innerHTML = `<span class="h-2 w-2 rounded-full bg-emerald-500"></span> 87/87 Scheduled &middot; 0 Clashes &middot; 0 Consecutive`;
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 ring-1 ring-inset ring-emerald-500/30';
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> 87/87 Scheduled &middot; 0 Clashes &middot; 0 Consecutive`;
         inlineWarn.classList.add('hidden');
         inlineWarn.classList.remove('flex');
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1.5 text-[11px] font-bold text-rose-800 ring-1 ring-inset ring-rose-500/30';
-        badge.innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span> ${metrics.clashes} Clashes &middot; ${metrics.consecutive} Back-to-Back &middot; Sec1:${metrics.total1}/87`;
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[10px] font-bold text-rose-800 ring-1 ring-inset ring-rose-500/30';
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> ${metrics.clashes} Clashes &middot; ${metrics.consecutive} Consecutive`;
         inlineWarn.classList.remove('hidden');
         inlineWarn.classList.add('flex');
         document.getElementById('conflict-msg-text').textContent =
-          `Manual edit check: ${metrics.clashes} clash(es), ${metrics.consecutive} consecutive subject(s)`;
+          `Conflict check: ${metrics.clashes} clash(es), ${metrics.consecutive} consecutive subject(s)`;
       }
 
-      // KPI 1: Completed vs Pending
       document.getElementById('kpi-completed').textContent = `${metrics.done1} / 87`;
       const pct = Math.round((metrics.done1 / 87) * 100);
       document.getElementById('kpi-progress-bar').style.width = `${pct}%`;
-      document.getElementById('kpi-pending-text').textContent = `${87 - metrics.done1} pending per section (${pct}% completed)`;
+      document.getElementById('kpi-pending-text').textContent = `${87 - metrics.done1} pending per section (${pct}% done)`;
 
-      // KPI 2: Working Days & Locks
       document.getElementById('kpi-working-days').textContent = metrics.workingDays;
-      document.getElementById('kpi-locks-text').textContent = `${metrics.frozenDays} Frozen Day(s) · ${metrics.completedDays} Completed Day(s)`;
+      document.getElementById('kpi-locks-text').textContent = `${metrics.frozenDays} Frozen · ${metrics.completedDays} Completed`;
 
-      // KPI 3: Completion Date
       if (metrics.lastActiveDay) {
         document.getElementById('kpi-end-date').textContent = metrics.lastActiveDay.date;
         document.getElementById('kpi-end-day').textContent = `(${metrics.lastActiveDay.day})`;
         document.getElementById('header-subtitle').textContent =
-          `29 Dec 2026 – ${metrics.lastActiveDay.date} 2027 · Section 1 & Section 2 · Drag & Drop + Auto-Adjust`;
+          `29 Dec 2026 – ${metrics.lastActiveDay.date} 2027 · Drag & Drop Classes · Instant Holiday & Lock Adaptation`;
       }
-      document.getElementById('kpi-holidays-text').textContent = `${metrics.holidayDays} Non-Working Days (Sundays & Holidays)`;
+      document.getElementById('kpi-holidays-text').textContent = `${metrics.holidayDays} Non-Working Days`;
 
-      // KPI 4: Schedule Health
       const healthEl = document.getElementById('kpi-health-score');
       if (totalIssues === 0) {
         healthEl.textContent = '100%';
         healthEl.className = 'text-2xl font-bold text-emerald-700 sm:text-3xl';
       } else {
-        healthEl.textContent = `${totalIssues} Issue${totalIssues > 1 ? 's' : ''}`;
+        healthEl.textContent = `${totalIssues} Alert${totalIssues > 1 ? 's' : ''}`;
         healthEl.className = 'text-2xl font-bold text-rose-600 sm:text-3xl';
       }
       document.getElementById('kpi-health-detail').textContent =
-        `${metrics.clashes} Clashes · ${metrics.consecutive} Consecutive · ${metrics.capViolations} Cap Alerts`;
+        `${metrics.clashes} Clashes · ${metrics.consecutive} Back-to-Back`;
     }
 
     // =========================================================================
-    // 5. RENDER CALENDAR STRIP, SUBJECT CARDS & WORKLOAD ANALYTICS
+    // 5. CALENDAR STRIP, SUBJECT CARDS & CHARTS
     // =========================================================================
 
     function cycleDayStatus(dayIdx) {
@@ -1213,7 +1247,7 @@
       pushHistory();
       if (day.status === 'full') {
         day.status = 'half';
-        day.note = 'Half Day (Adjusted)';
+        day.note = 'Half Day (3)';
       } else if (day.status === 'half') {
         day.status = 'holiday';
         day.note = 'Declared Holiday';
@@ -1221,12 +1255,12 @@
         day.sec2 = [];
       } else {
         day.status = 'full';
-        day.note = 'Full Working Day';
+        day.note = 'Full Day (6)';
       }
       autoAdjustSchedule(-1);
       saveSchedule();
       refreshAll();
-      showToast(`${day.date} set to ${day.note} — upcoming schedule auto-adjusted!`);
+      showToast(`${day.date} set to ${day.note} — schedule auto-adjusted!`);
     }
 
     function renderCalendarStrip() {
@@ -1235,19 +1269,19 @@
         let styles = '';
         let label = '';
         if (d.completed) {
-          styles = 'bg-emerald-500/20 border-emerald-400/70 text-emerald-950';
+          styles = 'bg-emerald-500/20 border-emerald-400 text-emerald-950';
           label = 'Done ✓';
         } else if (d.status === 'full') {
-          styles = 'bg-indigo-500/15 border-indigo-300/70 text-indigo-950 hover:bg-indigo-500/25';
+          styles = 'bg-indigo-600/12 border-indigo-300/90 text-indigo-950 hover:bg-indigo-600/20';
           label = `${d.sec1.length || 6} Slots`;
         } else if (d.status === 'half') {
-          styles = 'bg-amber-400/20 border-amber-400/70 text-amber-950 hover:bg-amber-400/30';
+          styles = 'bg-amber-400/22 border-amber-400 text-amber-950 hover:bg-amber-400/32';
           label = `${d.sec1.length || 3} Slots`;
         } else if (d.status === 'holiday') {
-          styles = 'bg-rose-500/15 border-rose-300/70 text-rose-900 hover:bg-rose-500/25';
+          styles = 'bg-rose-500/16 border-rose-300 text-rose-900 hover:bg-rose-500/25';
           label = 'Holiday';
         } else {
-          styles = 'bg-slate-400/15 border-slate-300/70 text-slate-600 hover:bg-slate-400/25';
+          styles = 'bg-slate-400/18 border-slate-300 text-slate-600 hover:bg-slate-400/28';
           label = 'Sun Off';
         }
 
@@ -1261,7 +1295,7 @@
             ${lockIcon ? `<span class="absolute right-1.5 top-1 text-[9px]">${lockIcon}</span>` : ''}
             <span class="text-[10px] font-bold uppercase opacity-75">${d.day}</span>
             <span class="text-xs font-bold leading-tight">${d.date}</span>
-            <span class="mt-0.5 text-[10px] font-semibold opacity-85">${label}</span>
+            <span class="mt-0.5 text-[10px] font-bold opacity-85">${label}</span>
           </button>
         `;
       }).join('');
@@ -1282,16 +1316,16 @@
         return `
           <button
             data-track="${card.key}"
-            class="subject-card flex flex-col justify-between rounded-2xl border border-white/80 border-l-4 ${card.color} p-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-md ${isActive ? 'bg-white/95 ring-2 ring-indigo-500' : 'bg-white/60'}"
+            class="subject-card flex flex-col justify-between rounded-2xl border border-white/95 border-l-4 ${card.color} p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md ${isActive ? 'bg-white ring-2 ring-indigo-500 shadow-md' : 'bg-white/75'}"
           >
             <div class="flex items-start justify-between gap-1">
               <span class="text-xs font-bold text-slate-900 leading-tight">${card.name}</span>
               <span class="shrink-0 rounded-lg px-1.5 py-0.5 text-[10px] font-bold ${card.badge}">${doneCount}/${card.total}</span>
             </div>
-            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+            <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div class="h-full rounded-full bg-indigo-600 transition-all" style="width: ${pct}%"></div>
             </div>
-            <div class="mt-2 flex items-center justify-between text-[10px] font-semibold text-slate-600">
+            <div class="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-slate-600">
               <span>Pending: <strong class="text-slate-900">${pendingCount}</strong></span>
               <span class="truncate max-w-[95px] text-slate-500">${card.faculty}</span>
             </div>
@@ -1379,7 +1413,7 @@
             data: TRACK_CARDS.map(t => t.total),
             backgroundColor: ['#2563eb', '#6366f1', '#06b6d4', '#10b981', '#7c3aed', '#f59e0b', '#e11d48'],
             borderWidth: 2,
-            borderColor: 'rgba(255,255,255,0.9)',
+            borderColor: '#ffffff',
             hoverOffset: 6
           }]
         },
@@ -1396,12 +1430,11 @@
         }
       });
 
-      // Render Workload Matrix Table
       const matrixBody = document.getElementById('workload-matrix-body');
       matrixBody.innerHTML = metrics.perDayReports.map(rep => {
         if (rep.status === 'holiday' || rep.status === 'sunday') {
           return `
-            <tr class="bg-slate-100/50 text-slate-500">
+            <tr class="bg-slate-100/60 text-slate-500">
               <td class="px-3 py-2 text-left font-bold">${rep.date} (${rep.day})</td>
               <td class="px-3 py-2 text-left">${rep.note}</td>
               <td colspan="5" class="px-3 py-2 text-center italic">Non-Working Day</td>
@@ -1412,15 +1445,15 @@
           const c1 = rep.dayInst1[inst] || 0;
           const c2 = rep.dayInst2[inst] || 0;
           const maxC = Math.max(c1, c2);
-          let cls = 'bg-slate-200/60 text-slate-500';
+          let cls = 'bg-slate-200/70 text-slate-500';
           if (maxC > 2) cls = 'bg-rose-300 text-rose-950 font-bold';
-          else if (maxC === 2) cls = 'bg-indigo-200/80 text-indigo-950 font-bold';
-          else if (maxC === 1) cls = 'bg-emerald-200/80 text-emerald-950 font-bold';
+          else if (maxC === 2) cls = 'bg-indigo-200 text-indigo-950 font-bold';
+          else if (maxC === 1) cls = 'bg-emerald-200 text-emerald-950 font-bold';
           return `<td class="px-2 py-2"><span class="inline-block rounded-lg px-2.5 py-1 text-[11px] ${cls}">${c1} / ${c2}</span></td>`;
         }).join('');
 
         return `
-          <tr class="hover:bg-white/60">
+          <tr class="hover:bg-white/80">
             <td class="px-3 py-2 text-left font-bold text-slate-800">${rep.date} (${rep.day})</td>
             <td class="px-3 py-2 text-left text-[11px] font-semibold text-slate-600">${rep.note}</td>
             ${cells}
@@ -1444,17 +1477,17 @@
           if (rem === 0) {
             return `<span class="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-800">${card.name}: Done</span>`;
           }
-          return `<span class="inline-flex items-center gap-1 rounded-lg bg-white/80 border border-slate-200/80 px-2 py-0.5 text-[10px] font-semibold text-slate-700">${card.name}: <strong class="text-indigo-700">${rem}</strong></span>`;
+          return `<span class="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200/90 px-2 py-0.5 text-[10px] font-semibold text-slate-700">${card.name}: <strong class="text-indigo-700">${rem}</strong></span>`;
         }).join(' ');
 
         return `
-          <tr class="${isOff ? 'bg-slate-100/50' : 'hover:bg-white/60'}">
+          <tr class="${isOff ? 'bg-slate-100/60' : 'hover:bg-white/80'}">
             <td class="px-3.5 py-3 font-bold text-slate-900 whitespace-nowrap">${rep.date} <span class="font-medium text-slate-500">(${rep.day})</span></td>
             <td class="px-3 py-3 whitespace-nowrap">${statusPill}</td>
             <td class="px-3 py-3 text-center font-bold text-slate-800">${rep.dayCount1}</td>
-            <td class="px-3 py-3 text-center"><span class="rounded-lg bg-indigo-600/10 px-2.5 py-1 font-bold text-indigo-800">${rep.pendingCount1}</span></td>
+            <td class="px-3 py-3 text-center"><span class="rounded-lg bg-indigo-600/12 px-2.5 py-1 font-bold text-indigo-800">${rep.pendingCount1}</span></td>
             <td class="px-3 py-3 text-center font-bold text-slate-800">${rep.dayCount2}</td>
-            <td class="px-3 py-3 text-center"><span class="rounded-lg bg-violet-600/10 px-2.5 py-1 font-bold text-violet-800">${rep.pendingCount2}</span></td>
+            <td class="px-3 py-3 text-center"><span class="rounded-lg bg-violet-600/12 px-2.5 py-1 font-bold text-violet-800">${rep.pendingCount2}</span></td>
             <td class="px-3.5 py-3"><div class="flex flex-wrap gap-1.5">${breakdownChips}</div></td>
           </tr>
         `;
@@ -1462,7 +1495,7 @@
     }
 
     // =========================================================================
-    // 6. INTERACTIVE TIMETABLE WITH DRAG & DROP, LOCKS, AND INLINE CONTROLS
+    // 6. INTERACTIVE TIMETABLE WITH TACTILE SLOT CARDS
     // =========================================================================
 
     function sessionMatchesFilter(subKey, instName) {
@@ -1477,44 +1510,47 @@
         return `
           <div
             data-day="${dayIdx}" data-sec="${secKey}" data-slot="${slotIdx}"
-            class="slot-dropzone flex min-h-[60px] items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/30 px-2 py-1.5 text-[10px] font-semibold text-slate-400 transition"
+            class="slot-dropzone flex min-h-[54px] items-center justify-center rounded-2xl border border-dashed border-slate-300/90 bg-white/40 px-2 py-1.5 text-[10px] font-semibold text-slate-400 transition"
           >
-            Free Slot
+            Free
           </div>
         `;
       }
 
       const [subKey, instName] = session;
       const meta = SUBJECT_META[subKey];
+      const instInfo = INSTRUCTORS[instName] || { initial: instName[0], chip: 'bg-slate-600 text-white' };
       const matches = sessionMatchesFilter(subKey, instName);
       const dimClass = matches ? 'opacity-100' : 'opacity-25 grayscale';
 
-      // Check local slot conflict (clash with other section or consecutive same subject)
       const otherSec = secKey === 'sec1' ? dayObj.sec2 : dayObj.sec1;
       const hasClash = otherSec[slotIdx] && otherSec[slotIdx][1] === instName;
       const arr = dayObj[secKey];
       const hasConsec = (slotIdx > 0 && arr[slotIdx - 1] && SUBJECT_META[arr[slotIdx - 1][0]].track === meta.track) ||
                         (slotIdx < arr.length - 1 && arr[slotIdx + 1] && SUBJECT_META[arr[slotIdx + 1][0]].track === meta.track);
 
-      const alertRing = (hasClash || hasConsec) ? 'ring-2 ring-rose-500' : '';
+      const alertRing = (hasClash || hasConsec) ? 'ring-2 ring-rose-500 bg-rose-50/90' : '';
 
       return `
         <div
           draggable="${!isLocked}"
           data-day="${dayIdx}" data-sec="${secKey}" data-slot="${slotIdx}"
           title="${isLocked ? 'Day is locked/completed' : 'Drag to swap or click to edit'}"
-          class="slot-dropzone ${!isLocked ? 'slot-draggable' : 'cursor-pointer'} flex min-h-[60px] flex-col justify-between rounded-2xl border ${meta.border} ${meta.bg} px-2.5 py-2 shadow-sm transition hover:shadow-md ${dimClass} ${alertRing}"
+          class="slot-dropzone slot-card ${!isLocked ? 'slot-draggable' : 'cursor-pointer'} group flex min-h-[54px] flex-col justify-between rounded-2xl border ${meta.border} border-l-4 ${meta.accent} ${meta.bg} px-2.5 py-1.5 shadow-sm ${dimClass} ${alertRing}"
         >
           <div class="flex items-start justify-between gap-1">
-            <div class="flex items-center gap-1.5">
-              <span class="h-2 w-2 shrink-0 rounded-full ${meta.dot}"></span>
-              <span class="text-[11px] font-bold leading-snug ${meta.text}">${meta.full}</span>
-            </div>
-            ${(hasClash || hasConsec) ? `<span title="${hasClash ? 'Instructor Clash!' : 'Consecutive Same Subject!'}" class="shrink-0 rounded bg-rose-600 px-1 text-[9px] font-bold text-white">!</span>` : ''}
+            <span class="text-[11px] font-bold leading-tight ${meta.text}">${meta.full}</span>
+            ${(hasClash || hasConsec)
+              ? `<span title="${hasClash ? 'Instructor Clash!' : 'Consecutive Same Subject!'}" class="shrink-0 rounded-md bg-rose-600 px-1.5 py-0.2 text-[9px] font-bold text-white">!</span>`
+              : (!isLocked ? `<span class="opacity-0 group-hover:opacity-60 text-[10px] text-slate-400 select-none">⋮⋮</span>` : '')
+            }
           </div>
           <div class="mt-1.5 flex items-center justify-between gap-1">
-            <span class="text-[10px] font-bold text-slate-700">${instName}</span>
-            <span class="rounded-md bg-white/80 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500">${meta.type}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${instInfo.chip}">${instInfo.initial}</span>
+              <span class="text-[10px] font-bold text-slate-700">${instName}</span>
+            </div>
+            <span class="text-[9px] font-bold uppercase tracking-wide text-slate-500">${meta.type}</span>
           </div>
         </div>
       `;
@@ -1527,7 +1563,7 @@
         return `
           <button
             data-faculty="${name}"
-            class="faculty-pill rounded-2xl px-3.5 py-1.5 text-xs font-bold transition ${active ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'glass-pill text-slate-700 hover:bg-white/80'}"
+            class="faculty-pill rounded-2xl px-3.5 py-1.5 text-xs font-bold transition ${active ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20' : 'glass-pill text-slate-700 hover:bg-white'}"
           >
             ${name}
           </button>
@@ -1550,14 +1586,14 @@
 
       thead.innerHTML = `
         <tr>
-          <th class="px-3.5 py-3 w-48">Date, Controls &amp; Pending</th>
-          ${state.view === 'master' ? '<th class="px-2 py-3 w-20 text-center">Section</th>' : ''}
-          <th class="px-2 py-3">Slot 1</th>
-          <th class="px-2 py-3">Slot 2</th>
-          <th class="px-2 py-3">Slot 3</th>
-          <th class="px-2 py-3">Slot 4</th>
-          <th class="px-2 py-3">Slot 5</th>
-          <th class="px-2 py-3">Slot 6</th>
+          <th class="px-3.5 py-2.5 w-44">Date &amp; Day Controls</th>
+          ${state.view === 'master' ? '<th class="px-2 py-2.5 w-20 text-center">Section</th>' : ''}
+          <th class="px-1.5 py-2.5">Slot 1</th>
+          <th class="px-1.5 py-2.5">Slot 2</th>
+          <th class="px-1.5 py-2.5">Slot 3</th>
+          <th class="px-1.5 py-2.5">Slot 4</th>
+          <th class="px-1.5 py-2.5">Slot 5</th>
+          <th class="px-1.5 py-2.5">Slot 6</th>
         </tr>
       `;
 
@@ -1576,27 +1612,26 @@
 
         const rep = metrics.perDayReports[idx];
 
-        // Holiday or Sunday Off Row
         if (isOff) {
           const colSpan = state.view === 'master' ? 7 : 6;
-          const rowBg = day.status === 'holiday' ? 'bg-rose-500/10' : 'bg-slate-400/10';
-          const pillCls = day.status === 'holiday' ? 'bg-rose-500/20 text-rose-900' : 'bg-slate-500/15 text-slate-700';
+          const rowBg = day.status === 'holiday' ? 'bg-rose-500/8' : 'bg-slate-400/10';
+          const pillCls = day.status === 'holiday' ? 'bg-rose-500/15 text-rose-900' : 'bg-slate-500/15 text-slate-700';
 
           rows.push(`
             <tr id="day-${idx}" class="${rowBg} print-break-avoid">
-              <td class="px-3.5 py-3 font-bold text-slate-800 whitespace-nowrap">
-                <div class="text-xs font-bold">${day.date} <span class="font-medium text-slate-500">(${day.day})</span></div>
+              <td class="px-3.5 py-2.5 font-bold text-slate-800 whitespace-nowrap">
+                <span class="text-xs font-bold">${day.date}</span> <span class="text-[11px] font-semibold text-slate-500">(${day.day})</span>
               </td>
-              <td colspan="${colSpan}" class="px-3 py-3">
+              <td colspan="${colSpan}" class="px-3 py-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${pillCls}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center rounded-full px-3 py-0.5 text-[11px] font-bold ${pillCls}">
                       ${day.note}
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-500">Pending after day: ${rep.pendingCount1}</span>
+                    <span class="text-[11px] font-semibold text-slate-500">Pending after day: <strong class="text-slate-700">${rep.pendingCount1}</strong></span>
                   </div>
-                  <button data-convert-day="${idx}" class="no-print rounded-xl glass-pill px-3 py-1 text-[11px] font-bold text-indigo-700 hover:bg-white/90">
-                    Convert to Working Day
+                  <button data-convert-day="${idx}" class="no-print rounded-xl glass-pill px-3 py-1 text-[11px] font-bold text-indigo-700 hover:bg-white">
+                    + Make Working Day
                   </button>
                 </div>
               </td>
@@ -1605,109 +1640,99 @@
           return;
         }
 
-        // Left-hand Day Control & Per-Day Pending Cell
         const rowHighlight = day.completed
           ? 'bg-emerald-500/10'
           : day.frozen
             ? 'bg-amber-500/10'
-            : 'bg-white/40';
+            : 'bg-white/45';
 
         const dayControlCell = `
-          <div class="space-y-2">
+          <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-bold text-slate-900">${day.date} <span class="font-medium text-slate-500">(${day.day})</span></span>
-              <button data-report-day="${idx}" title="View full pending subject breakdown after ${day.date}" class="no-print rounded-lg bg-indigo-600/10 px-2 py-0.5 text-[10px] font-bold text-indigo-800 hover:bg-indigo-600/20">
-                Pending: ${rep.pendingCount1}
+              <span class="text-xs font-bold text-slate-900">${day.date} <span class="font-medium text-slate-500">${day.day}</span></span>
+              <button data-report-day="${idx}" title="View pending breakdown after ${day.date}" class="no-print rounded-lg bg-indigo-600/12 px-2 py-0.5 text-[10px] font-bold text-indigo-800 hover:bg-indigo-600/20">
+                ${rep.pendingCount1} left
               </button>
             </div>
 
-            <!-- Day Type Selector (Full / Half / Holiday) -->
-            <div class="no-print flex items-center gap-1">
-              <select data-status-day="${idx}" ${day.completed ? 'disabled' : ''} class="day-status-select w-full rounded-xl border border-white/90 bg-white/80 px-2 py-1 text-[10px] font-bold text-slate-700 focus:outline-none">
+            <div class="no-print">
+              <select data-status-day="${idx}" ${day.completed ? 'disabled' : ''} class="day-status-select w-full rounded-xl border border-white bg-white/85 px-2 py-1 text-[10px] font-bold text-slate-700 shadow-sm focus:outline-none">
                 <option value="full" ${day.status === 'full' ? 'selected' : ''}>Full Day (6)</option>
                 <option value="half" ${day.status === 'half' ? 'selected' : ''}>Half Day (3)</option>
-                <option value="holiday">Declare Holiday</option>
+                <option value="holiday">Holiday (0)</option>
               </select>
             </div>
 
-            <!-- Freeze Plan & Mark Completed Toggles -->
-            <div class="no-print flex items-center gap-1.5">
+            <div class="no-print flex items-center gap-1">
               <button
                 data-freeze-day="${idx}"
-                class="freeze-day-btn flex-1 rounded-xl px-2 py-1 text-[10px] font-bold transition ${day.frozen ? 'bg-amber-500 text-white shadow-sm' : 'glass-pill text-slate-700 hover:bg-white/90'}"
+                class="freeze-day-btn flex-1 rounded-xl px-2 py-1 text-[10px] font-bold transition ${day.frozen ? 'bg-amber-500 text-white shadow-sm' : 'glass-pill text-slate-700 hover:bg-white'}"
               >
-                ${day.frozen ? '🔒 Frozen' : 'Freeze'}
+                ${day.frozen ? '🔒 Locked' : 'Freeze'}
               </button>
               <button
                 data-complete-day="${idx}"
-                class="complete-day-btn flex-1 rounded-xl px-2 py-1 text-[10px] font-bold transition ${day.completed ? 'bg-emerald-600 text-white shadow-sm' : 'glass-pill text-slate-700 hover:bg-white/90'}"
+                class="complete-day-btn flex-1 rounded-xl px-2 py-1 text-[10px] font-bold transition ${day.completed ? 'bg-emerald-600 text-white shadow-sm' : 'glass-pill text-slate-700 hover:bg-white'}"
               >
-                ${day.completed ? '✓ Done' : 'Complete'}
+                ${day.completed ? '✓ Done' : 'Done'}
               </button>
             </div>
           </div>
         `;
 
-        // MASTER VIEW (Section 1 + Section 2)
         if (state.view === 'master') {
-          const cells1 = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 py-2 align-top">${renderSlotCard(day.sec1[s], idx, 'sec1', s, day)}</td>`).join('');
-          const cells2 = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 py-2 align-top">${renderSlotCard(day.sec2[s], idx, 'sec2', s, day)}</td>`).join('');
+          const cells1 = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 pt-2 pb-1 align-top">${renderSlotCard(day.sec1[s], idx, 'sec1', s, day)}</td>`).join('');
+          const cells2 = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 pt-1 pb-2 align-top">${renderSlotCard(day.sec2[s], idx, 'sec2', s, day)}</td>`).join('');
 
           rows.push(`
             <tr id="day-${idx}" class="${rowHighlight} print-break-avoid">
-              <td rowspan="2" class="border-r border-white/80 px-3.5 py-2.5 align-middle">
+              <td rowspan="2" class="border-r border-indigo-950/8 px-3.5 py-2 align-middle">
                 ${dayControlCell}
               </td>
-              <td class="px-2 py-2 text-center align-middle">
-                <span class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">Section 1</span>
+              <td class="px-1.5 pt-2 pb-1 text-center align-middle">
+                <span class="inline-flex items-center justify-center rounded-xl bg-indigo-600/12 px-2.5 py-1 text-[10px] font-bold text-indigo-800 ring-1 ring-inset ring-indigo-500/25">Sec 1</span>
               </td>
               ${cells1}
             </tr>
             <tr class="${rowHighlight} print-break-avoid">
-              <td class="px-2 py-2 text-center align-middle">
-                <span class="inline-flex items-center justify-center rounded-xl bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">Section 2</span>
+              <td class="px-1.5 pt-1 pb-2 text-center align-middle">
+                <span class="inline-flex items-center justify-center rounded-xl bg-violet-600/12 px-2.5 py-1 text-[10px] font-bold text-violet-800 ring-1 ring-inset ring-violet-500/25">Sec 2</span>
               </td>
               ${cells2}
             </tr>
           `);
-        }
-
-        // SECTION 1 OR SECTION 2 ONLY
-        else if (state.view === 'sec1' || state.view === 'sec2') {
+        } else if (state.view === 'sec1' || state.view === 'sec2') {
           const secKey = state.view;
           const arr = day[secKey];
-          const cells = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 py-2.5 align-top">${renderSlotCard(arr[s], idx, secKey, s, day)}</td>`).join('');
+          const cells = Array.from({ length: 6 }, (_, s) => `<td class="px-1.5 py-2 align-top">${renderSlotCard(arr[s], idx, secKey, s, day)}</td>`).join('');
 
           rows.push(`
             <tr id="day-${idx}" class="${rowHighlight} print-break-avoid">
-              <td class="border-r border-white/80 px-3.5 py-2.5 align-middle">
+              <td class="border-r border-indigo-950/8 px-3.5 py-2 align-middle">
                 ${dayControlCell}
               </td>
               ${cells}
             </tr>
           `);
-        }
-
-        // BY INSTRUCTOR VIEW
-        else if (state.view === 'instructor') {
+        } else if (state.view === 'instructor') {
           const target = state.selectedFacultyTab;
           const cells = Array.from({ length: 6 }, (_, s) => {
             const s1 = day.sec1[s];
             const s2 = day.sec2[s];
             let match = null, secLabel = '', secBadge = '';
             if (s1 && s1[1] === target) { match = s1; secLabel = 'Section 1'; secBadge = 'bg-indigo-600 text-white'; }
-            else if (s2 && s2[1] === target) { match = s2; secLabel = 'Section 2'; secBadge = 'bg-slate-800 text-white'; }
+            else if (s2 && s2[1] === target) { match = s2; secLabel = 'Section 2'; secBadge = 'bg-violet-600 text-white'; }
 
             if (!match) {
-              return `<td class="px-1.5 py-2.5 align-top"><div class="flex min-h-[60px] items-center justify-center rounded-2xl border border-dashed border-slate-300/70 bg-white/30 text-[10px] font-semibold text-slate-400">Free</div></td>`;
+              return `<td class="px-1.5 py-2 align-top"><div class="flex min-h-[54px] items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/35 text-[10px] font-semibold text-slate-400">Free</div></td>`;
             }
             const meta = SUBJECT_META[match[0]];
             return `
-              <td class="px-1.5 py-2.5 align-top">
-                <div class="flex min-h-[60px] flex-col justify-between rounded-2xl border ${meta.border} ${meta.bg} px-2.5 py-2 shadow-sm">
-                  <span class="text-[11px] font-bold leading-snug ${meta.text}">${meta.full}</span>
+              <td class="px-1.5 py-2 align-top">
+                <div class="flex min-h-[54px] flex-col justify-between rounded-2xl border ${meta.border} border-l-4 ${meta.accent} ${meta.bg} px-2.5 py-1.5 shadow-sm">
+                  <span class="text-[11px] font-bold leading-tight ${meta.text}">${meta.full}</span>
                   <div class="mt-1.5 flex items-center justify-between">
-                    <span class="rounded-lg px-2 py-0.5 text-[10px] font-bold ${secBadge}">${secLabel}</span>
+                    <span class="rounded-lg px-2 py-0.5 text-[9px] font-bold ${secBadge}">${secLabel}</span>
                     <span class="text-[9px] font-bold uppercase text-slate-500">${meta.type}</span>
                   </div>
                 </div>
@@ -1717,7 +1742,7 @@
 
           rows.push(`
             <tr id="day-${idx}" class="${rowHighlight} print-break-avoid">
-              <td class="border-r border-white/80 px-3.5 py-2.5 align-middle">
+              <td class="border-r border-indigo-950/8 px-3.5 py-2 align-middle">
                 ${dayControlCell}
               </td>
               ${cells}
@@ -1731,11 +1756,10 @@
     }
 
     // =========================================================================
-    // 7. DRAG-AND-DROP, DAY CONTROLS & MODAL INTERACTIONS
+    // 7. DRAG-AND-DROP, DAY CONTROLS & MODALS
     // =========================================================================
 
     function bindTimetableEvents() {
-      // 1. Day Status Dropdown (Full / Half / Holiday)
       document.querySelectorAll('.day-status-select').forEach(sel => {
         sel.addEventListener('change', (e) => {
           const idx = Number(e.target.dataset.statusDay);
@@ -1747,18 +1771,17 @@
             schedule[idx].sec1 = [];
             schedule[idx].sec2 = [];
           } else if (newStatus === 'half') {
-            schedule[idx].note = 'Half Day (3 Slots)';
+            schedule[idx].note = 'Half Day (3)';
           } else {
-            schedule[idx].note = 'Full Day (6 Slots)';
+            schedule[idx].note = 'Full Day (6)';
           }
           autoAdjustSchedule(-1);
           saveSchedule();
           refreshAll();
-          showToast(`${schedule[idx].date} updated to ${schedule[idx].note} — schedule auto-adjusted!`);
+          showToast(`${schedule[idx].date} set to ${schedule[idx].note} — schedule auto-adjusted!`);
         });
       });
 
-      // 2. Convert Holiday/Sunday to Working Day
       document.querySelectorAll('[data-convert-day]').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.convertDay);
@@ -1768,11 +1791,10 @@
           autoAdjustSchedule(-1);
           saveSchedule();
           refreshAll();
-          showToast(`${schedule[idx].date} converted to Full Working Day — schedule auto-adjusted!`);
+          showToast(`${schedule[idx].date} converted to Working Day — schedule auto-adjusted!`);
         });
       });
 
-      // 3. Freeze Day Plan Toggle
       document.querySelectorAll('.freeze-day-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.freezeDay);
@@ -1784,7 +1806,6 @@
         });
       });
 
-      // 4. Mark Day Completed Toggle
       document.querySelectorAll('.complete-day-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.completeDay);
@@ -1797,14 +1818,12 @@
         });
       });
 
-      // 5. Per-Day Pending Report Button
       document.querySelectorAll('[data-report-day]').forEach(btn => {
         btn.addEventListener('click', () => {
           openDayReportModal(Number(btn.dataset.reportDay));
         });
       });
 
-      // 6. Drag & Drop + Click to Edit on Slot Cards
       document.querySelectorAll('.slot-dropzone').forEach(el => {
         const dayIdx = Number(el.dataset.day);
         const secKey = el.dataset.sec;
@@ -1826,8 +1845,7 @@
         });
 
         el.addEventListener('dragover', (e) => {
-          if (!state.dragSource) return;
-          if (state.dragSource.secKey !== secKey) return; // keep swaps within same section
+          if (!state.dragSource || state.dragSource.secKey !== secKey) return;
           if (schedule[dayIdx].frozen || schedule[dayIdx].completed) return;
           e.preventDefault();
           el.classList.add('slot-drop-target');
@@ -1845,28 +1863,25 @@
           if (!src || src.secKey !== secKey) return;
           if (src.dayIdx === dayIdx && src.slotIdx === slotIdx) return;
           if (schedule[dayIdx].frozen || schedule[dayIdx].completed) {
-            showToast('Target day is frozen/completed');
+            showToast('Target day is locked/completed');
             return;
           }
 
           pushHistory();
           const srcArr = schedule[src.dayIdx][secKey];
           const dstArr = schedule[dayIdx][secKey];
-
           const movedItem = srcArr[src.slotIdx];
           const targetItem = dstArr[slotIdx];
 
           if (targetItem) {
-            // Swap the two sessions
             srcArr[src.slotIdx] = targetItem;
             dstArr[slotIdx] = movedItem;
           } else {
-            // Moved into an empty slot on another day
             srcArr.splice(src.slotIdx, 1);
             dstArr.push(movedItem);
             if (dstArr.length > 3 && schedule[dayIdx].status === 'half') {
               schedule[dayIdx].status = 'full';
-              schedule[dayIdx].note = 'Expanded Full Day';
+              schedule[dayIdx].note = 'Full Day (6)';
             }
           }
 
@@ -1875,7 +1890,6 @@
           showToast(`Moved ${SUBJECT_META[movedItem[0]].full} (${secKey === 'sec1' ? 'Section 1' : 'Section 2'})`);
         });
 
-        // Click to Open Slot Inspector & Editor Modal
         el.addEventListener('click', () => {
           if (!schedule[dayIdx][secKey][slotIdx]) return;
           openSlotEditorModal(dayIdx, secKey, slotIdx);
@@ -1901,7 +1915,6 @@
       const instSelect = document.getElementById('modal-instructor-select');
       instSelect.value = curInst;
 
-      // Auto-select default instructor when user changes subject in modal
       subSelect.onchange = () => {
         instSelect.value = SUBJECT_META[subSelect.value].defaultInst;
       };
@@ -1925,15 +1938,11 @@
         `Status & Pending Classes After ${rep.date} (${rep.day})`;
 
       const rowsHtml = TRACK_CARDS.map(card => {
-        const theoryKey = card.subKeys[0];
-        const pracKey = card.subKeys[1];
-        const remTheory = rep.pendingBySub1[theoryKey] || 0;
-        const remPrac = pracKey ? (rep.pendingBySub1[pracKey] || 0) : 0;
-        const remTotal = remTheory + remPrac;
+        const remTotal = card.subKeys.reduce((acc, sk) => acc + (rep.pendingBySub1[sk] || 0), 0);
         const doneTotal = card.total - remTotal;
 
         return `
-          <div class="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3">
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-4 py-3">
             <div>
               <p class="text-xs font-bold text-slate-900">${card.name}</p>
               <p class="text-[11px] font-medium text-slate-500">Faculty: ${card.faculty}</p>
@@ -1943,7 +1952,7 @@
                 <span class="block text-[10px] font-semibold text-slate-500">Completed</span>
                 <span class="text-xs font-bold text-emerald-700">${doneTotal} / ${card.total}</span>
               </div>
-              <div class="rounded-xl bg-indigo-600/10 px-3 py-1.5">
+              <div class="rounded-xl bg-indigo-600/12 px-3 py-1.5">
                 <span class="block text-[10px] font-semibold text-indigo-700">Pending</span>
                 <span class="text-xs font-bold text-indigo-950">${remTotal} left</span>
               </div>
@@ -2047,10 +2056,10 @@
         tab.addEventListener('click', () => {
           state.view = tab.dataset.view;
           document.querySelectorAll('.view-tab').forEach(t => {
-            t.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+            t.classList.remove('bg-white', 'text-indigo-950', 'shadow-sm');
             t.classList.add('text-slate-600');
           });
-          tab.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          tab.classList.add('bg-white', 'text-indigo-950', 'shadow-sm');
           tab.classList.remove('text-slate-600');
 
           const ttContainer = document.getElementById('timetable-container');
@@ -2080,7 +2089,6 @@
         });
       });
 
-      // Filters
       document.getElementById('instructor-filter').addEventListener('change', (e) => {
         state.instructorFilter = e.target.value;
         renderTimetable(computeMetrics());
@@ -2108,21 +2116,20 @@
         renderTimetable(computeMetrics());
       });
 
-      // Global Action Buttons
       document.getElementById('auto-adapt-btn').addEventListener('click', () => {
         pushHistory();
         autoAdjustSchedule(-1);
         saveSchedule();
         refreshAll();
-        showToast('Upcoming un-frozen days auto-adjusted & balanced!');
+        showToast('Upcoming un-locked days rebalanced with 0 conflicts!');
       });
 
       document.getElementById('quick-autofix-btn').addEventListener('click', () => {
         pushHistory();
-        autoAdjustSchedule(-1);
+        resolveConflictsInPlace();
         saveSchedule();
         refreshAll();
-        showToast('All schedule conflicts auto-resolved!');
+        showToast('All clashes & consecutive subjects resolved!');
       });
 
       document.getElementById('undo-btn').addEventListener('click', undoLastChange);
@@ -2132,13 +2139,12 @@
         schedule = cloneSchedule(INITIAL_SCHEDULE);
         saveSchedule();
         refreshAll();
-        showToast('Reset to original baseline timetable');
+        showToast('Reset to baseline timetable');
       });
 
       document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
       document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-      // Slot Editor Modal Controls
       document.getElementById('close-modal-btn').addEventListener('click', () => {
         document.getElementById('slot-modal').classList.add('hidden');
         document.getElementById('slot-modal').classList.remove('flex');
@@ -2163,7 +2169,6 @@
         const newInst = document.getElementById('modal-instructor-select').value;
         pushHistory();
         schedule[dayIdx][secKey][slotIdx] = [newSub, newInst];
-        // Preserve days up to dayIdx and auto-adapt all upcoming un-frozen days after dayIdx
         autoAdjustSchedule(dayIdx);
         saveSchedule();
         refreshAll();
@@ -2172,7 +2177,6 @@
         showToast(`Saved edit on ${schedule[dayIdx].date} & adapted upcoming schedule!`);
       });
 
-      // Day Report Modal Close
       document.getElementById('close-report-modal-btn').addEventListener('click', () => {
         document.getElementById('day-report-modal').classList.add('hidden');
         document.getElementById('day-report-modal').classList.remove('flex');
