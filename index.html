@@ -475,7 +475,7 @@
       </div>
     </section>
 
-    <footer class="pb-4 text-center text-[11px] font-semibold text-slate-600">
+    <footer class="pt-2 pb-10 text-center text-[11px] font-semibold text-slate-600">
       Changes auto-save locally &middot; Lock completed or finalized days so upcoming auto-adjustments preserve them.
     </footer>
   </main>
@@ -852,8 +852,8 @@
 
     /**
      * Resolves clashes & consecutive same-subject issues in-place first;
-     * if any day has an unsolvable combination (e.g. 4 Web classes on one day),
-     * falls back to full adaptive rebalancing so 0 conflicts remain.
+     * if any day has an unsolvable combination (such as 3 English Practicals on a half day),
+     * automatically rebalances unlocked days so 0 conflicts remain.
      */
     function resolveConflictsInPlace() {
       let allSolvedInPlace = true;
@@ -877,85 +877,137 @@
       }
     }
 
-    function getNextCalendarDate(isoStr) {
-      const [y, m, d] = isoStr.split('-').map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      dt.setUTCDate(dt.getUTCDate() + 1);
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      const ny = dt.getUTCFullYear();
-      const nm = String(dt.getUTCMonth() + 1).padStart(2, '0');
-      const nd = String(dt.getUTCDate()).padStart(2, '0');
-      return {
-        iso: `${ny}-${nm}-${nd}`,
-        date: `${nd} ${months[dt.getUTCMonth()]}`,
-        day: days[dt.getUTCDay()],
-        isSunday: dt.getUTCDay() === 0
-      };
+    function dayViolatesCaps(items, cap) {
+      if (!items || items.length === 0) return false;
+      const maxInst = cap <= 3 ? 1 : 2;
+      const maxTrack = Math.max(1, Math.floor(cap / 2));
+      const instCount = {};
+      const trackCount = {};
+
+      for (const [sub, inst] of items) {
+        instCount[inst] = (instCount[inst] || 0) + 1;
+        const tr = SUBJECT_META[sub].track;
+        trackCount[tr] = (trackCount[tr] || 0) + 1;
+        if (instCount[inst] > maxInst || trackCount[tr] > maxTrack) {
+          return true;
+        }
+      }
+      return false;
     }
 
-    /**
-     * Rebalances all unlocked, uncompleted working days while guaranteeing:
-     * - 0 clashes between Section 1 & Section 2
-     * - 0 consecutive same-subject slots in either section
-     * - Max 2 classes per instructor per section per day (1 on half days)
-     * - Exact 87 sessions per section
-     */
-    function autoAdjustSchedule(lockThroughIdx = -1) {
-      const lockedCount1 = {};
-      const lockedCount2 = {};
-      Object.keys(REQUIRED_QUOTA).forEach(k => { lockedCount1[k] = 0; lockedCount2[k] = 0; });
+    function allocateSectionAcrossDays(remInit, doneInit, dayCaps) {
+      const rem = { ...remInit };
+      const done = { ...doneInit };
+      const nDays = dayCaps.length;
+      const bins = Array.from({ length: nDays }, () => []);
 
-      schedule.forEach((day, idx) => {
-        const isLocked = day.completed || day.frozen || idx <= lockThroughIdx;
-        if (isLocked && day.status !== 'holiday' && day.status !== 'sunday') {
-          day.sec1.forEach(([sub]) => { lockedCount1[sub] = (lockedCount1[sub] || 0) + 1; });
-          day.sec2.forEach(([sub]) => { lockedCount2[sub] = (lockedCount2[sub] || 0) + 1; });
-        }
-      });
+      for (let dIdx = 0; dIdx < nDays; dIdx++) {
+        const cap = dayCaps[dIdx];
+        const remSlotsAfter = dayCaps.slice(dIdx).reduce((a, b) => a + b, 0);
+        const remTotal = Object.values(rem).reduce((a, b) => a + b, 0);
+        const need = Math.min(cap, remTotal);
+        if (need === 0) continue;
 
-      const rem1 = {};
-      const rem2 = {};
-      const done1 = { ...lockedCount1 };
-      const done2 = { ...lockedCount2 };
-      let totalRem1 = 0, totalRem2 = 0;
+        const maxInst = cap <= 3 ? 1 : 2;
+        const maxTrack = Math.max(1, Math.floor(cap / 2));
+        const instUsed = {};
+        const trackUsed = {};
 
-      Object.keys(REQUIRED_QUOTA).forEach(k => {
-        rem1[k] = Math.max(0, REQUIRED_QUOTA[k] - lockedCount1[k]);
-        rem2[k] = Math.max(0, REQUIRED_QUOTA[k] - lockedCount2[k]);
-        totalRem1 += rem1[k];
-        totalRem2 += rem2[k];
-      });
+        for (let slot = 0; slot < need; slot++) {
+          const candidates = Object.keys(rem).filter(k => rem[k] > 0);
+          candidates.sort((a, b) => {
+            const score = (sub) => {
+              // Proportional urgency prevents high-count tracks (like Eng Prac 9) from piling up at the end
+              let s = rem[sub] / Math.max(1, remSlotsAfter);
+              if (SUBJECT_META[sub].type === 'Theory') s += 0.03;
 
-      const maxTotalRem = Math.max(totalRem1, totalRem2);
+              // Ratio-aware prerequisite check: only hold practice while theory still has remaining sessions
+              const th = PREREQUISITE_THEORY[sub];
+              if (th && (rem[th] || 0) > 0) {
+                const fracP = (done[sub] || 0) / REQUIRED_QUOTA[sub];
+                const fracT = ((done[th] || 0) + 0.5) / REQUIRED_QUOTA[th];
+                if (fracP > fracT) {
+                  s -= 0.12;
+                }
+              }
+              return s;
+            };
+            return score(b) - score(a);
+          });
 
-      const getUnlockedWorkingCapacity = () => {
-        let cap = 0;
-        schedule.forEach((day, idx) => {
-          const isLocked = day.completed || day.frozen || idx <= lockThroughIdx;
-          if (!isLocked && (day.status === 'full' || day.status === 'half')) {
-            cap += (day.status === 'full' ? 6 : 3);
+          let chosen = null;
+          // Pass 1: Enforce both instructor cap AND broad-track cap
+          for (const sub of candidates) {
+            const inst = SUBJECT_META[sub].defaultInst;
+            const tr = SUBJECT_META[sub].track;
+            if ((instUsed[inst] || 0) < maxInst && (trackUsed[tr] || 0) < maxTrack) {
+              chosen = sub;
+              break;
+            }
           }
-        });
-        return cap;
-      };
+          // Pass 2: Enforce instructor cap
+          if (!chosen) {
+            for (const sub of candidates) {
+              const inst = SUBJECT_META[sub].defaultInst;
+              if ((instUsed[inst] || 0) < maxInst) {
+                chosen = sub;
+                break;
+              }
+            }
+          }
+          // Pass 3: Fallback
+          if (!chosen && candidates.length > 0) {
+            chosen = candidates[0];
+          }
 
-      while (getUnlockedWorkingCapacity() < maxTotalRem) {
-        const last = schedule[schedule.length - 1];
-        const next = getNextCalendarDate(last.iso);
-        if (next.isSunday) {
-          schedule.push({
-            iso: next.iso, date: next.date, day: next.day,
-            status: 'sunday', note: 'Sunday Weekly Off', frozen: false, completed: false, sec1: [], sec2: []
-          });
-        } else {
-          schedule.push({
-            iso: next.iso, date: next.date, day: next.day,
-            status: 'full', note: 'Extended Working Day', frozen: false, completed: false, sec1: [], sec2: []
-          });
+          if (chosen) {
+            rem[chosen]--;
+            done[chosen] = (done[chosen] || 0) + 1;
+            const inst = SUBJECT_META[chosen].defaultInst;
+            const tr = SUBJECT_META[chosen].track;
+            instUsed[inst] = (instUsed[inst] || 0) + 1;
+            trackUsed[tr] = (trackUsed[tr] || 0) + 1;
+            bins[dIdx].push([chosen, inst]);
+          }
         }
       }
 
+      // Cross-day swap repair: eliminates any remaining instructor or track cap violation on any day
+      for (let pass = 0; pass < 60; pass++) {
+        let changed = false;
+        for (let d2 = 0; d2 < nDays; d2++) {
+          if (!dayViolatesCaps(bins[d2], dayCaps[d2])) continue;
+          for (let i2 = 0; i2 < bins[d2].length; i2++) {
+            let fixed = false;
+            for (let d1 = 0; d1 < nDays; d1++) {
+              if (d1 === d2) continue;
+              for (let i1 = 0; i1 < bins[d1].length; i1++) {
+                const b1Next = bins[d1].slice();
+                const b2Next = bins[d2].slice();
+                const tmp = b1Next[i1];
+                b1Next[i1] = b2Next[i2];
+                b2Next[i2] = tmp;
+                if (!dayViolatesCaps(b1Next, dayCaps[d1]) && !dayViolatesCaps(b2Next, dayCaps[d2])) {
+                  bins[d1] = b1Next;
+                  bins[d2] = b2Next;
+                  changed = true;
+                  fixed = true;
+                  break;
+                }
+              }
+              if (fixed) break;
+            }
+            if (fixed) break;
+          }
+        }
+        if (!changed) break;
+      }
+
+      return bins;
+    }
+
+    function getNextCalendarDate(isoStr) {
+// ... existing code ... -->
       const unlockedIndices = [];
       schedule.forEach((day, idx) => {
         const isLocked = day.completed || day.frozen || idx <= lockThroughIdx;
@@ -969,90 +1021,45 @@
         }
       });
 
-      // Key Fix: maxPerTrack = Math.max(1, Math.floor(count / 2))
-      // For half day (3): maxPerTrack = 1 -> 3 distinct subjects & 3 distinct instructors -> 100% clash-free & non-consecutive!
-      // For full day (6): maxPerTrack = 3 -> never > 3 of any broad track in 6 slots -> 100% non-consecutive!
-      function pickDailySessions(remMap, doneMap, count, daysLeft) {
-        if (count === 0) return [];
-        const picked = [];
-        const instUsed = {};
-        const trackUsed = {};
-        const maxPerInst = count <= 3 ? 1 : 2;
-        const maxPerTrack = Math.max(1, Math.floor(count / 2));
+      const dayCaps = unlockedIndices.map(idx => (schedule[idx].status === 'full' ? 6 : 3));
+      let bins1 = allocateSectionAcrossDays(rem1, done1, dayCaps);
+      let bins2 = allocateSectionAcrossDays(rem2, done2, dayCaps);
 
-        for (let slot = 0; slot < count; slot++) {
-          const candidates = Object.keys(remMap).filter(k => remMap[k] > 0);
-          candidates.sort((a, b) => {
-            const score = (sub) => {
-              let s = remMap[sub] / Math.max(1, daysLeft);
-              if (SUBJECT_META[sub].type === 'Theory') s += 0.25;
-              const th = PREREQUISITE_THEORY[sub];
-              if (th && (doneMap[sub] || 0) >= (doneMap[th] || 0)) {
-                s -= 1.5; // Keep practice behind theory
-              }
-              return s;
-            };
-            return score(b) - score(a);
+      // If locked days left an unavoidable cap overflow on the final trailing day, add one working day & re-allocate
+      const lastCap = dayCaps[dayCaps.length - 1] || 6;
+      if (
+        bins1.length > 0 &&
+        (dayViolatesCaps(bins1[bins1.length - 1], lastCap) || dayViolatesCaps(bins2[bins2.length - 1], lastCap))
+      ) {
+        let next = getNextCalendarDate(schedule[schedule.length - 1].iso);
+        if (next.isSunday) {
+          schedule.push({
+            iso: next.iso, date: next.date, day: next.day,
+            status: 'sunday', note: 'Sunday Weekly Off', frozen: false, completed: false, sec1: [], sec2: []
           });
-
-          let chosen = null;
-          // Pass 1: Strict instructor cap AND broad-track cap
-          for (const sub of candidates) {
-            const inst = SUBJECT_META[sub].defaultInst;
-            const tr = SUBJECT_META[sub].track;
-            if ((instUsed[inst] || 0) < maxPerInst && (trackUsed[tr] || 0) < maxPerTrack) {
-              chosen = sub;
-              break;
-            }
-          }
-          // Pass 2: Strict instructor cap
-          if (!chosen) {
-            for (const sub of candidates) {
-              const inst = SUBJECT_META[sub].defaultInst;
-              if ((instUsed[inst] || 0) < maxPerInst) {
-                chosen = sub;
-                break;
-              }
-            }
-          }
-          // Pass 3: Fallback any remaining subject
-          if (!chosen && candidates.length > 0) {
-            chosen = candidates[0];
-          }
-
-          if (chosen) {
-            remMap[chosen]--;
-            doneMap[chosen] = (doneMap[chosen] || 0) + 1;
-            const inst = SUBJECT_META[chosen].defaultInst;
-            const tr = SUBJECT_META[chosen].track;
-            instUsed[inst] = (instUsed[inst] || 0) + 1;
-            trackUsed[tr] = (trackUsed[tr] || 0) + 1;
-            picked.push([chosen, inst]);
-          }
+          next = getNextCalendarDate(next.iso);
         }
-        return picked;
+        schedule.push({
+          iso: next.iso, date: next.date, day: next.day,
+          status: 'half', note: 'Half Day (Final)', frozen: false, completed: false, sec1: [], sec2: []
+        });
+        unlockedIndices.push(schedule.length - 1);
+        dayCaps.push(3);
+        bins1 = allocateSectionAcrossDays(rem1, done1, dayCaps);
+        bins2 = allocateSectionAcrossDays(rem2, done2, dayCaps);
       }
 
       for (let u = 0; u < unlockedIndices.length; u++) {
         const dayIdx = unlockedIndices[u];
         const day = schedule[dayIdx];
-        const daysLeft = unlockedIndices.length - u;
-        const dayCap = day.status === 'full' ? 6 : 3;
+        const raw1 = bins1[u] || [];
+        const raw2 = bins2[u] || [];
 
-        const remSum1 = Object.values(rem1).reduce((a, b) => a + b, 0);
-        const remSum2 = Object.values(rem2).reduce((a, b) => a + b, 0);
-
-        const need1 = Math.min(dayCap, remSum1);
-        const need2 = Math.min(dayCap, remSum2);
-
-        if (need1 === 0 && need2 === 0) {
+        if (raw1.length === 0 && raw2.length === 0) {
           day.sec1 = [];
           day.sec2 = [];
           continue;
         }
-
-        const raw1 = pickDailySessions(rem1, done1, need1, daysLeft);
-        const raw2 = pickDailySessions(rem2, done2, need2, daysLeft);
 
         const bestPair = findBestSlotPairing(raw1, raw2);
         if (bestPair) {
